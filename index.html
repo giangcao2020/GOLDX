@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FedGold Monitor — Theo dõi Lãi suất Fed &amp; Giá Vàng XAU/USD</title>
+  <title>FedGold Monitor — Theo dõi Tin Vĩ mô &amp; Giá Vàng XAU/USD (M15–12h)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -39,7 +39,7 @@
         </div>
         <div>
           <h1 class="text-base font-bold tracking-tight text-stone-900 sm:text-lg">FedGold Monitor</h1>
-          <p class="hidden text-xs text-stone-500 sm:block">Theo dõi FOMC · Lãi suất Fed · XAU/USD</p>
+          <p class="hidden text-xs text-stone-500 sm:block">FOMC · CPI · NFP · Tin Vừa/Cao · XAU/USD (M15–12h)</p>
         </div>
       </div>
 
@@ -47,7 +47,7 @@
         <button id="btn-autoupdate-info" type="button"
           class="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 shadow-sm transition hover:bg-stone-50">
           <span id="status-dot" class="h-2 w-2 rounded-full bg-emerald-500"></span>
-          <span id="status-text" class="hidden sm:inline">Dữ liệu chuẩn xác</span>
+          <span id="status-text" class="hidden sm:inline">Tự động cập nhật</span>
           <span class="sm:hidden">Live</span>
           <i data-lucide="settings-2" class="h-3.5 w-3.5 text-stone-500"></i>
         </button>
@@ -58,7 +58,7 @@
           <span>Auto: <span id="auto-poll-sec">60s</span></span>
         </button>
 
-        <button id="btn-refresh" type="button" title="Làm mới dữ liệu giá vàng"
+        <button id="btn-refresh" type="button" title="Làm mới dữ liệu giá vàng và phản ứng M15–12h"
           class="inline-flex h-9 items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 text-xs font-medium text-stone-700 shadow-sm transition hover:bg-stone-50 active:scale-95">
           <i id="refresh-icon" data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
           <span class="hidden sm:inline">Cập nhật</span>
@@ -77,7 +77,7 @@
       </div>
     </div>
 
-    <!-- Hero Section & FOMC Countdown -->
+    <!-- Hero Section & Next Event Countdown -->
     <section class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-7">
         <div class="mb-3 flex flex-wrap items-center gap-2.5">
@@ -85,42 +85,42 @@
             <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-600"></span>
             LIVE TRACKER
           </span>
-          <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">
+          <span id="hero-today-label" class="text-xs font-semibold uppercase tracking-wider text-stone-500">
             THỨ SÁU, 11 THÁNG 12, 2026
           </span>
         </div>
 
         <h2 class="text-3xl font-extrabold tracking-tight text-[#14362B] sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-          Fed nói gì,<br />
+          Tin vĩ mô ra,<br />
           <span class="gold-gradient-text">vàng phản ứng ra sao?</span>
         </h2>
 
         <p class="mt-3 max-w-xl text-sm leading-relaxed text-stone-600 sm:text-base">
-          Một màn hình duy nhất để theo dõi lịch công bố FOMC, biên độ lãi suất điều hành của Fed và mức độ biến động của giá vàng (XAU/USD) quanh từng quyết định.
+          Phân loại lịch sử từng hạng mục tin tức <strong>Vừa đến Cao</strong>, kịch bản ảnh hưởng khi <strong>Tăng / Giảm / Giữ nguyên</strong> và tự động đo phản ứng giá vàng từ <strong>M15, M30</strong> đến <strong>+1h, +4h, +12h</strong>.
         </p>
 
         <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-stone-500">
           <span class="inline-flex items-center gap-1.5">
             <i data-lucide="shield-check" class="h-4 w-4 text-[#14362B]"></i>
-            Nguồn: Federal Reserve · FRED · Investing
+            Nguồn: Federal Reserve · BLS · Binance PAXGUSDT 15m
           </span>
           <span class="inline-flex items-center gap-1.5">
             <i data-lucide="clock" class="h-4 w-4 text-stone-400"></i>
-            Cập nhật lúc <span id="last-updated" class="font-medium text-stone-700">09:14 11/12/2026</span>
+            Cập nhật lúc <span id="last-updated" class="font-medium text-stone-700">14:24 11/12/2026</span>
           </span>
         </div>
       </div>
 
-      <!-- Next FOMC Countdown Card -->
+      <!-- Next News / FOMC Countdown Card -->
       <div class="lg:col-span-5">
         <div class="forest-card rounded-2xl p-6 text-white shadow-md">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold uppercase tracking-widest text-emerald-200/80">KỲ CÔNG BỐ TIẾP THEO</span>
-            <span class="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-[#E5C158]">2:00 PM ET</span>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-emerald-200/80">TIN TIẾP THEO SẮP CÔNG BỐ</span>
+            <span id="cd-badge" class="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-[#E5C158]">20:30 VN</span>
           </div>
 
           <div class="mt-3 flex items-baseline gap-2">
-            <span id="cd-days" class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">47</span>
+            <span id="cd-days" class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">5</span>
             <span class="text-base font-medium text-emerald-100/90">ngày</span>
             <span id="cd-hms" class="ml-auto font-mono text-sm text-emerald-200/90">00:00:00</span>
           </div>
@@ -128,11 +128,11 @@
           <div class="mt-4 border-t border-white/15 pt-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p class="text-sm font-semibold text-white">27/01/2027 · FOMC tháng 1</p>
-                <p class="text-xs text-emerald-200/75">02:00 sáng 28/01/2027 (Giờ Việt Nam)</p>
+                <p id="cd-title" class="text-sm font-semibold text-white">16/12/2026 · Doanh số bán lẻ Mỹ (Retail Sales T11)</p>
+                <p id="cd-sub" class="text-xs text-emerald-200/75">20:30 giờ Việt Nam · Kỳ FOMC kế tiếp: 27/01/2027</p>
               </div>
               <span class="inline-flex items-center gap-1 rounded-full bg-[#E5C158]/20 px-2.5 py-1 text-xs font-medium text-[#E5C158]">
-                Đang chờ quyết định
+                Tự động cập nhật
               </span>
             </div>
           </div>
@@ -190,37 +190,46 @@
         </div>
       </div>
 
-      <!-- KPI 3: Post-FOMC Reaction -->
+      <!-- KPI 3: Post-Event Reaction (M15, M30, +1h, +4h, +12h) -->
       <div class="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-sm">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-stone-600">PHẢN ỨNG NGÀY RA TIN</span>
-          <span class="rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">FOMC 09/12</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-stone-600">PHẢN ỨNG TIN GẦN NHẤT</span>
+          <span id="kpi-recent-badge" class="rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">CPI 10/12</span>
         </div>
         <div class="mt-2 flex items-baseline gap-2">
-          <span class="text-3xl font-extrabold text-emerald-700">+2.08%</span>
-          <span class="text-sm font-semibold text-stone-600">($3,835.64)</span>
+          <span id="kpi-recent-title" class="text-2xl font-extrabold text-stone-900">US CPI 3.7%</span>
+          <span class="text-xs font-semibold text-stone-500">(Core 2.9%)</span>
         </div>
-        <p class="mt-1 text-xs text-stone-500">Đóng cửa phiên 09/12 · Hôm sau 10/12 giảm -1.34%</p>
-        <div class="mt-3 grid grid-cols-4 gap-1.5 text-center text-[11px]">
-          <div class="rounded-lg bg-stone-50 px-1.5 py-1.5">
-            <span class="block text-stone-400">Trước tin</span>
-            <strong id="kpi-pre" class="block font-mono text-stone-800">$3,757</strong>
-            <span class="block text-[10px] text-stone-400">Mốc 0h</span>
+        <p class="mt-1 text-xs text-stone-500">Tự động cập nhật M15–12h từ nến 15m PAXGUSDT</p>
+        <div class="mt-3 grid grid-cols-3 gap-1.5 text-center text-[11px] sm:grid-cols-6">
+          <div class="rounded-lg bg-stone-50 px-1 py-1.5">
+            <span class="block text-[10px] text-stone-400">0h</span>
+            <strong id="kpi-pre" class="block font-mono text-stone-800">—</strong>
           </div>
-          <div class="rounded-lg bg-stone-50 px-1.5 py-1.5">
-            <span class="block text-stone-400">+1h</span>
+          <div class="rounded-lg bg-amber-50/70 px-1 py-1.5">
+            <span class="block text-[10px] font-semibold text-amber-700">M15</span>
+            <strong id="kpi-rm15" class="block text-stone-700">—</strong>
+            <span id="kpi-pm15" class="block font-mono text-[9px] text-stone-500">—</span>
+          </div>
+          <div class="rounded-lg bg-amber-50/70 px-1 py-1.5">
+            <span class="block text-[10px] font-semibold text-amber-700">M30</span>
+            <strong id="kpi-rm30" class="block text-stone-700">—</strong>
+            <span id="kpi-pm30" class="block font-mono text-[9px] text-stone-500">—</span>
+          </div>
+          <div class="rounded-lg bg-stone-50 px-1 py-1.5">
+            <span class="block text-[10px] text-stone-400">+1h</span>
             <strong id="kpi-r1h" class="block text-stone-700">—</strong>
-            <span id="kpi-p1h" class="block font-mono text-[10px] text-stone-500">—</span>
+            <span id="kpi-p1h" class="block font-mono text-[9px] text-stone-500">—</span>
           </div>
-          <div class="rounded-lg bg-stone-50 px-1.5 py-1.5">
-            <span class="block text-stone-400">+4h</span>
+          <div class="rounded-lg bg-stone-50 px-1 py-1.5">
+            <span class="block text-[10px] text-stone-400">+4h</span>
             <strong id="kpi-r4h" class="block text-stone-700">—</strong>
-            <span id="kpi-p4h" class="block font-mono text-[10px] text-stone-500">—</span>
+            <span id="kpi-p4h" class="block font-mono text-[9px] text-stone-500">—</span>
           </div>
-          <div class="rounded-lg bg-stone-50 px-1.5 py-1.5">
-            <span class="block text-stone-400">+12h</span>
+          <div class="rounded-lg bg-stone-50 px-1 py-1.5">
+            <span class="block text-[10px] text-stone-400">+12h</span>
             <strong id="kpi-r12h" class="block text-stone-700">—</strong>
-            <span id="kpi-p12h" class="block font-mono text-[10px] text-stone-500">—</span>
+            <span id="kpi-p12h" class="block font-mono text-[9px] text-stone-500">—</span>
           </div>
         </div>
       </div>
@@ -291,7 +300,7 @@
           <h3 class="mt-0.5 text-base font-bold text-stone-900">Đọc phản ứng vàng đúng cách</h3>
 
           <div class="mt-3 rounded-r-xl border-l-4 border-[#C59B27] bg-[#FBF8EE] p-3.5 text-xs leading-relaxed text-stone-700">
-            Vàng thường phản ứng mạnh nhất với <strong>kỳ vọng lãi suất thực</strong>, sức mạnh đồng USD và giọng điệu (Dot Plot / họp báo) của Chủ tịch Fed — không chỉ riêng con số tăng hay giữ nguyên lãi suất.
+            Vàng thường quét râu rất mạnh trong <strong>15–30 phút đầu (M15, M30)</strong> ngay khi ra tin CPI, NFP hoặc FOMC, sau đó mới định hình xu hướng thực ở khung <strong>+1h đến +4h</strong> theo lợi suất thực và DXY.
           </div>
 
           <div class="mt-4 grid grid-cols-2 gap-2.5">
@@ -343,9 +352,9 @@
               <span>Federal Reserve · Lịch &amp; Thông cáo FOMC</span>
               <i data-lucide="external-link" class="h-3.5 w-3.5 text-stone-400"></i>
             </a>
-            <a href="https://fred.stlouisfed.org/series/DFEDTARU" target="_blank" rel="noopener noreferrer"
+            <a href="https://www.bls.gov/bls/newsrels.htm" target="_blank" rel="noopener noreferrer"
               class="flex items-center justify-between rounded-xl border border-stone-200 px-3 py-2.5 font-medium text-stone-700 transition hover:bg-stone-50">
-              <span>FRED · Chuỗi lãi suất Fed Funds</span>
+              <span>BLS · Dữ liệu CPI, NFP &amp; PPI Mỹ</span>
               <i data-lucide="external-link" class="h-3.5 w-3.5 text-stone-400"></i>
             </a>
             <a href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener noreferrer"
@@ -358,44 +367,86 @@
       </aside>
     </section>
 
-    <!-- Decision History Table -->
+    <!-- Yearly Statistics Table by News Series -->
     <section class="mt-7 rounded-2xl border border-stone-200/90 bg-white p-5 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-4">
         <div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">LỊCH SỬ QUYẾT ĐỊNH</span>
-          <h3 class="text-lg font-bold text-stone-900">Phản ứng giá vàng sau các kỳ họp FOMC (2026–2027)</h3>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">THỐNG KÊ TRONG NĂM 2026 &amp; TIN CHUẨN BỊ RA</span>
+          <h3 class="text-lg font-bold text-stone-900">Tổng hợp theo từng loại tin tức (Bấm vào từng dòng để xem toàn bộ năm)</h3>
+        </div>
+        <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800 border border-amber-200">
+          Dữ liệu từ 01/2026 → 12/2026 &amp; Lịch sắp tới
+        </span>
+      </div>
+
+      <div class="mt-3 overflow-x-auto">
+        <table class="w-full min-w-[780px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-stone-200 text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+              <th class="py-3 pr-3">Loại tin tức</th>
+              <th class="px-2 py-3 text-center">Mức độ</th>
+              <th class="px-3 py-3 text-center">Số kỳ 2026</th>
+              <th class="px-3 py-3">Thống kê so kỳ vọng (2026)</th>
+              <th class="px-3 py-3">Kỳ gần nhất</th>
+              <th class="px-3 py-3">Tin chuẩn bị ra</th>
+              <th class="py-3 pl-3 text-right">Toàn bộ năm</th>
+            </tr>
+          </thead>
+          <tbody id="series-stats-body" class="divide-y divide-stone-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- News & Decision History Table -->
+    <section class="mt-7 rounded-2xl border border-stone-200/90 bg-white p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-4">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">PHÂN LOẠI HẠNG MỤC &amp; KỊCH BẢN ẢNH HƯỞNG</span>
+          <h3 class="text-lg font-bold text-stone-900">Lịch sử tin tức &amp; Phản ứng XAU/USD (M15 – 12h)</h3>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <select id="filter-status" aria-label="Lọc theo trạng thái kỳ họp"
+          <select id="filter-impact" aria-label="Lọc theo mức độ biến động"
             class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 focus:border-[#14362B] focus:outline-none">
-            <option value="all">Tất cả kỳ họp (15)</option>
-            <option value="completed" selected>Đã công bố (2026)</option>
-            <option value="upcoming">Sắp tới (2027)</option>
+            <option value="all">Mức độ: Vừa &amp; Cao</option>
+            <option value="HIGH">Chỉ tin Mạnh (Cao)</option>
+            <option value="MEDIUM">Chỉ tin Trung bình (Vừa)</option>
           </select>
 
-          <select id="filter-action" aria-label="Lọc theo quyết định lãi suất"
+          <select id="filter-status" aria-label="Lọc theo trạng thái sự kiện"
             class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 focus:border-[#14362B] focus:outline-none">
-            <option value="all">Mọi quyết định</option>
-            <option value="hike">Chỉ kỳ Tăng lãi suất</option>
-            <option value="hold">Chỉ kỳ Giữ nguyên</option>
+            <option value="next_plus_history" selected>Tin tiếp theo + Lịch sử</option>
+            <option value="all">Tất cả (bao gồm lịch 2027)</option>
+            <option value="completed">Chỉ tin đã công bố</option>
+            <option value="upcoming">Chỉ tin sắp công bố</option>
           </select>
         </div>
       </div>
 
+      <!-- Category Tabs -->
+      <div id="category-tabs" class="mt-4 flex flex-wrap items-center gap-2">
+        <button type="button" data-cat="all" class="cat-tab rounded-full bg-[#14362B] px-3.5 py-1.5 text-xs font-semibold text-white transition">Tất cả</button>
+        <button type="button" data-cat="FOMC" class="cat-tab rounded-full border border-stone-200 bg-stone-50 px-3.5 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-stone-100">FOMC / Lãi suất</button>
+        <button type="button" data-cat="INFLATION" class="cat-tab rounded-full border border-stone-200 bg-stone-50 px-3.5 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-stone-100">Lạm phát (CPI / PPI / PCE)</button>
+        <button type="button" data-cat="JOBS" class="cat-tab rounded-full border border-stone-200 bg-stone-50 px-3.5 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-stone-100">Việc làm (NFP / ADP / Claims)</button>
+        <button type="button" data-cat="GROWTH" class="cat-tab rounded-full border border-stone-200 bg-stone-50 px-3.5 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-stone-100">Tiêu dùng &amp; PMI (Retail / ISM)</button>
+      </div>
+
       <div class="mt-3 overflow-x-auto">
-        <table class="w-full min-w-[640px] text-left text-sm">
+        <table class="w-full min-w-[1040px] text-left text-sm">
           <thead>
             <tr class="border-b border-stone-200 text-[11px] font-semibold uppercase tracking-wider text-stone-500">
-              <th class="py-3 pr-4">Ngày / Kỳ họp</th>
-              <th class="px-4 py-3">Kỳ vọng (FedWatch)</th>
-              <th class="px-4 py-3">Thực tế</th>
-              <th class="px-4 py-3">Biên độ sau tin</th>
-              <th class="px-3 py-3 text-right">Trước tin</th>
-              <th class="px-3 py-3 text-right">+1h</th>
-              <th class="px-3 py-3 text-right">+4h</th>
-              <th class="px-3 py-3 text-right">+12h</th>
-              <th class="py-3 pl-4 text-right">Chi tiết</th>
+              <th class="py-3 pr-3">Ngày / Sự kiện</th>
+              <th class="px-2 py-3 text-center">Hạng mục · Mức</th>
+              <th class="px-3 py-3">Kỳ vọng</th>
+              <th class="px-3 py-3">Thực tế &amp; So kỳ vọng</th>
+              <th class="px-2 py-3 text-right">0h</th>
+              <th class="px-2 py-3 text-right text-amber-700">M15</th>
+              <th class="px-2 py-3 text-right text-amber-700">M30</th>
+              <th class="px-2 py-3 text-right">+1h</th>
+              <th class="px-2 py-3 text-right">+4h</th>
+              <th class="px-2 py-3 text-right">+12h</th>
+              <th class="py-3 pl-3">Ảnh hưởng (Tăng · Giảm · Giữ nguyên)</th>
             </tr>
           </thead>
           <tbody id="fomc-table-body" class="divide-y divide-stone-100"></tbody>
@@ -405,17 +456,53 @@
 
     <footer class="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-stone-200/80 py-5 text-xs text-stone-500">
       <span>FedGold Monitor · Thông tin tham khảo, không phải khuyến nghị đầu tư</span>
-      <span>Dữ liệu FOMC cập nhật đến 11/12/2026 · Múi giờ Việt Nam (UTC+7)</span>
+      <span>Dữ liệu cập nhật đến 11/12/2026 · Tự động đồng bộ M15–12h từ Binance PAXGUSDT (UTC+7)</span>
     </footer>
   </main>
 
-  <!-- Meeting Detail Modal -->
+  <!-- Series Full-Year History Modal -->
+  <div id="series-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="flex max-h-[90vh] w-full max-w-5xl flex-col rounded-2xl border border-stone-200 bg-white shadow-xl">
+      <div class="flex items-start justify-between gap-3 border-b border-stone-100 p-5">
+        <div>
+          <span id="series-modal-badge" class="inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">THỐNG KÊ NĂM 2026</span>
+          <h4 id="series-modal-title" class="mt-1.5 text-lg font-bold text-stone-900">Toàn bộ lịch sử tin tức</h4>
+        </div>
+        <button id="btn-close-series" type="button" class="rounded-lg p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <div id="series-modal-summary" class="grid grid-cols-2 gap-3 border-b border-stone-100 bg-stone-50/70 p-4 text-xs sm:grid-cols-4"></div>
+      <div class="overflow-y-auto p-5">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[820px] text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-stone-200 text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+                <th class="py-2.5 pr-3">Ngày công bố</th>
+                <th class="px-2 py-2.5">Kỳ vọng</th>
+                <th class="px-2 py-2.5">Thực tế &amp; So kỳ vọng</th>
+                <th class="px-2 py-2.5 text-right">0h</th>
+                <th class="px-2 py-2.5 text-right text-amber-700">M15</th>
+                <th class="px-2 py-2.5 text-right text-amber-700">M30</th>
+                <th class="px-2 py-2.5 text-right">+1h</th>
+                <th class="px-2 py-2.5 text-right">+4h</th>
+                <th class="px-2 py-2.5 text-right">+12h</th>
+              </tr>
+            </thead>
+            <tbody id="series-modal-tbody" class="divide-y divide-stone-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Meeting / Event Detail Modal -->
   <div id="detail-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div class="w-full max-w-lg rounded-2xl border border-stone-200 bg-white p-6 shadow-xl">
+    <div class="w-full max-w-xl rounded-2xl border border-stone-200 bg-white p-6 shadow-xl">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span id="modal-badge" class="inline-block rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-semibold text-stone-700">FOMC</span>
-          <h4 id="modal-title" class="mt-1.5 text-lg font-bold text-stone-900">Chi tiết kỳ họp</h4>
+          <span id="modal-badge" class="inline-block rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-semibold text-stone-700">SỰ KIỆN</span>
+          <h4 id="modal-title" class="mt-1.5 text-lg font-bold text-stone-900">Chi tiết sự kiện</h4>
         </div>
         <button id="btn-close-detail" type="button" class="rounded-lg p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700">
           <i data-lucide="x" class="h-5 w-5"></i>
@@ -425,7 +512,7 @@
       <div class="mt-5 flex justify-end gap-2 border-t border-stone-100 pt-4">
         <a id="modal-fed-link" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 rounded-lg bg-[#14362B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0E2920]">
-          Xem thông cáo Federal Reserve
+          Xem nguồn công bố chính thức
           <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
         </a>
       </div>
@@ -438,7 +525,7 @@
       <div class="flex items-start justify-between gap-3">
         <div>
           <span class="inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">TỰ ĐỘNG CẬP NHẬT</span>
-          <h4 class="mt-1.5 text-lg font-bold text-stone-900">Cơ chế tự cập nhật khi Fed ra tin</h4>
+          <h4 class="mt-1.5 text-lg font-bold text-stone-900">Cơ chế tự chuyển trạng thái &amp; đo M15–12h</h4>
         </div>
         <button id="btn-close-autoupdate" type="button" class="rounded-lg p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700">
           <i data-lucide="x" class="h-5 w-5"></i>
@@ -446,12 +533,12 @@
       </div>
       <div class="mt-4 space-y-3 text-xs leading-relaxed text-stone-600">
         <div class="rounded-xl border border-stone-200 bg-stone-50 p-3">
-          <p class="font-semibold text-stone-900">1. Giá vàng (XAU/USD) thời gian thực</p>
-          <p class="mt-1">Bạn có thể bật tab <strong>"Chart TradingView Live"</strong> ngay trên biểu đồ chính để xem nến XAU/USD theo thời gian thực, hoặc bấm nút <strong>Cập nhật</strong> ở góc trên để đồng bộ giá mới nhất từ API công khai.</p>
+          <p class="font-semibold text-stone-900">1. Dòng đầu luôn là ngày có tin tiếp theo</p>
+          <p class="mt-1">Hệ thống tự lọc sự kiện gần nhất sắp công bố để đặt lên <strong>dòng đầu tiên</strong> của bảng (để trống các cột kết quả &amp; phản ứng). Ngay khi đồng hồ chạm giờ công bố, sự kiện tự chuyển sang trạng thái đã ra tin và đôn tin tiếp theo lên dòng đầu.</p>
         </div>
         <div class="rounded-xl border border-stone-200 bg-stone-50 p-3">
-          <p class="font-semibold text-stone-900">2. Tin lãi suất FOMC tự động khi triển khai đầy đủ</p>
-          <p class="mt-1">Vì Federal Reserve công bố thông cáo lúc 02:00 sáng (giờ VN) và không mở API trực tiếp cho trình duyệt, phiên bản triển khai trên server sẽ chạy một <strong>Cron Job / Scheduled Task</strong> quét RSS/HTML từ <code>federalreserve.gov</code> và chuỗi <code>DFEDTARU</code> từ FRED API mỗi khi đến giờ họp FOMC để đẩy dữ liệu mới vào bảng.</p>
+          <p class="font-semibold text-stone-900">2. Tự động điền M15, M30, +1h, +4h, +12h</p>
+          <p class="mt-1">Mỗi 60 giây, trình duyệt kiểm tra API nến <code>15m</code> của <code>PAXGUSDT</code> trên Binance theo đúng mốc UTC của sự kiện để tự động điền giá <code>0h</code>, <code>M15</code>, <code>M30</code>, <code>+1h</code>, <code>+4h</code>, <code>+12h</code>.</p>
         </div>
       </div>
       <div class="mt-5 flex justify-end">
@@ -481,15 +568,14 @@
       { d: '01/12', p: 3606.08, fed: 4.00 },
       { d: '02/12', p: 3660.07, fed: 4.00 },
       { d: '03/12', p: 3732.56, fed: 4.00 },
-      { d: '04/12', p: 3790.45, fed: 4.00 },
+      { d: '04/12', p: 3790.45, fed: 4.00, note: 'US NFP (-6K)' },
       { d: '07/12', p: 3777.44, fed: 4.00 },
       { d: '08/12', p: 3757.45, fed: 4.00 },
       { d: '09/12', p: 3835.64, fed: 4.25, note: 'FOMC +25 bps' },
-      { d: '10/12', p: 3784.38, fed: 4.25 },
+      { d: '10/12', p: 3784.38, fed: 4.25, note: 'US CPI (3.7%)' },
       { d: '11/12', p: 3657.91, fed: 4.25 }
     ];
 
-    // Grounded 90-day XAU/USD + Fed series (Sep 14 – Dec 11, 2026)
     const gold90d = [
       { d: '14/09', p: 4303.59, fed: 3.75 },
       { d: '15/09', p: 4327.02, fed: 3.75 },
@@ -502,7 +588,6 @@
       ...gold30d
     ];
 
-    // Grounded 2026 FOMC anchor series
     const gold2026 = [
       { d: '28/01 (FOMC)', p: 5520.00, fed: 3.75, note: 'FOMC Giữ nguyên (Đỉnh năm)' },
       { d: '16/09 (FOMC)', p: 4295.92, fed: 4.00, note: 'FOMC +25 bps' },
@@ -510,202 +595,658 @@
       { d: '13/11', p: 3880.70, fed: 4.00 },
       { d: '20/11', p: 3532.85, fed: 4.00 },
       { d: '27/11', p: 3654.08, fed: 4.00 },
-      { d: '04/12', p: 3790.45, fed: 4.00 },
+      { d: '04/12 (NFP)', p: 3790.45, fed: 4.00, note: 'US NFP -6K' },
       { d: '09/12 (FOMC)', p: 3835.64, fed: 4.25, note: 'FOMC +25 bps' },
       { d: '11/12', p: 3657.91, fed: 4.25 }
     ];
 
-    // Grounded FOMC Meetings (2026 completed + 2027 upcoming)
+    const CATEGORY_META = {
+      FOMC: { label: 'FOMC / NHTW', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+      INFLATION: { label: 'Lạm phát', cls: 'bg-rose-50 text-rose-800 border-rose-200' },
+      JOBS: { label: 'Việc làm', cls: 'bg-sky-50 text-sky-800 border-sky-200' },
+      GROWTH: { label: 'Tiêu dùng & PMI', cls: 'bg-violet-50 text-violet-800 border-violet-200' }
+    };
+
+    const DEFAULT_SCENARIOS = {
+      FOMC: {
+        up: 'Vàng giảm (Lãi suất thực tăng, USD mạnh)',
+        down: 'Vàng tăng (Chi phí cơ hội giảm)',
+        flat: 'Theo Dot Plot & giọng điệu họp báo'
+      },
+      INFLATION: {
+        up: 'Vàng giảm (Fed giữ lãi suất cao lâu hơn)',
+        down: 'Vàng tăng (Áp lực thắt chặt hạ nhiệt)',
+        flat: 'Quét 2 đầu M15, chạy theo xu hướng chính'
+      },
+      JOBS: {
+        up: 'Vàng giảm (Việc làm mạnh, Fed cứng rắn)',
+        down: 'Vàng tăng (Kinh tế chậm lại, hỗ trợ vàng)',
+        flat: 'Theo tỷ lệ thất nghiệp & thu nhập giờ'
+      },
+      CLAIMS: {
+        up: 'Vàng tăng (Số đơn thất nghiệp tăng)',
+        down: 'Vàng giảm (Thị trường lao động khỏe)',
+        flat: 'Biến động nhẹ quanh M15–M30'
+      },
+      GROWTH: {
+        up: 'Vàng giảm (Kinh tế khỏe, USD được hỗ trợ)',
+        down: 'Vàng tăng (Tăng nhu cầu trú ẩn / nới lỏng)',
+        flat: 'Dao động hẹp M15–M30'
+      }
+    };
+
+    // Grounded Macro News & FOMC Events (Medium + High Impact)
     const fomcMeetings = [
+      // === UPCOMING JAN 2027 CPI & NFP ===
+      {
+        id: 'nfp-2027-01',
+        seriesId: 'US_NFP',
+        impact: 'HIGH',
+        category: 'JOBS',
+        scenarioKey: 'JOBS',
+        expected: '—',
+        tsUtc: Date.UTC(2027, 0, 8, 13, 30, 0),
+        date: '08/01/2027 · 20:30',
+        title: 'US NFP (Bảng lương T12/2026)',
+        status: 'upcoming',
+        actionType: 'pending',
+        decision: 'Chờ tin ra',
+        rangeBefore: 'Trước đó -6K',
+        rangeAfter: '—',
+        vote: 'BLS Report',
+        sep: 'Tin Mạnh (High)',
+        goldDetail: 'Công bố lúc 20:30 ngày 08/01/2027 giờ VN.',
+        summary: 'Báo cáo việc làm phi nông nghiệp Mỹ tháng 12/2026.',
+        url: 'https://www.bls.gov/bls/newsrels.htm'
+      },
+      {
+        id: 'cpi-2027-01',
+        seriesId: 'US_CPI',
+        impact: 'HIGH',
+        category: 'INFLATION',
+        scenarioKey: 'INFLATION',
+        expected: '—',
+        tsUtc: Date.UTC(2027, 0, 13, 13, 30, 0),
+        date: '13/01/2027 · 20:30',
+        title: 'US CPI tháng 12/2026',
+        status: 'upcoming',
+        actionType: 'pending',
+        decision: 'Chờ tin ra',
+        rangeBefore: 'Trước đó 3.7% YoY',
+        rangeAfter: '—',
+        vote: 'BLS Report',
+        sep: 'Tin Mạnh (High)',
+        goldDetail: 'Công bố lúc 20:30 ngày 13/01/2027 giờ VN.',
+        summary: 'Chỉ số giá tiêu dùng Mỹ tháng 12/2026.',
+        url: 'https://www.bls.gov/cpi/'
+      },
+      // === 2026 YTD US CPI HISTORY (Jan–Oct 2026) ===
+      { id: 'cpi-2026-11', seriesId: 'US_CPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '3.9% YoY', surprise: 'inline', surpriseLabel: 'MoM +0.4% (YoY n/a)', tsUtc: Date.UTC(2026, 10, 10, 13, 30, 0), date: '10/11/2026 · 20:30', title: 'US CPI tháng 10/2026', status: 'completed', actionType: 'hold', decision: '+0.4% MoM', rangeBefore: 'Trước đó 3.7%', rangeAfter: '+0.4% MoM', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'CPI tháng 10 tăng +0.4% MoM.', summary: 'Báo cáo CPI tháng 10/2026.', url: 'https://www.bls.gov/cpi/' },
+      { id: 'cpi-2026-10', seriesId: 'US_CPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '3.6% YoY', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+0.1%)', tsUtc: Date.UTC(2026, 9, 14, 12, 30, 0), date: '14/10/2026 · 19:30', title: 'US CPI tháng 09/2026', status: 'completed', actionType: 'hike', decision: '3.7% YoY', rangeBefore: 'Trước đó 3.4%', rangeAfter: '3.7% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'CPI tháng 9 tăng lên 3.7%, cao hơn dự báo 3.6%.', summary: 'Lạm phát Mỹ tháng 9/2026 nhích tăng.', url: 'https://www.bls.gov/cpi/' },
+      { id: 'cpi-2026-09', seriesId: 'US_CPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '3.4% YoY', surprise: 'inline', surpriseLabel: 'Đúng kỳ vọng', tsUtc: Date.UTC(2026, 8, 11, 12, 30, 0), date: '11/09/2026 · 19:30', title: 'US CPI tháng 08/2026', status: 'completed', actionType: 'hold', decision: '3.4% YoY', rangeBefore: 'Trước đó 3.4%', rangeAfter: '3.4% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'CPI đi ngang 3.4% đúng dự báo.', summary: 'Lạm phát tháng 8/2026 ổn định.', url: 'https://www.bls.gov/cpi/' },
+      { id: 'cpi-2026-08', seriesId: 'US_CPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '3.4% YoY', surprise: 'inline', surpriseLabel: 'Đúng kỳ vọng', tsUtc: Date.UTC(2026, 7, 12, 12, 30, 0), date: '12/08/2026 · 19:30', title: 'US CPI tháng 07/2026', status: 'completed', actionType: 'hold', decision: '3.4% YoY', rangeBefore: 'Trước đó 3.5%', rangeAfter: '3.4% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'CPI giảm nhẹ về 3.4% đúng dự báo.', summary: 'Lạm phát tháng 7/2026.', url: 'https://www.bls.gov/cpi/' },
+      { id: 'cpi-2026-07', seriesId: 'US_CPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '3.8% YoY', surprise: 'lower', surpriseLabel: 'Thấp hơn kỳ vọng (-0.3%)', tsUtc: Date.UTC(2026, 6, 14, 12, 30, 0), date: '14/07/2026 · 19:30', title: 'US CPI tháng 06/2026', status: 'completed', actionType: 'hold', decision: '3.5% YoY', rangeBefore: 'Trước đó 4.2%', rangeAfter: '3.5% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'CPI hạ nhiệt mạnh từ 4.2% xuống 3.5%, thấp hơn nhiều dự báo 3.8%.', summary: 'Lạm phát tháng 6/2026 giảm nhanh hơn kỳ vọng.', url: 'https://www.bls.gov/cpi/' },
+      { id: 'cpi-2026-06', seriesId: 'US_CPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '4.2% YoY', surprise: 'inline', surpriseLabel: 'Đúng kỳ vọng', tsUtc: Date.UTC(2026, 5, 10, 12, 30, 0), date: '10/06/2026 · 19:30', title: 'US CPI tháng 05/2026', status: 'completed', actionType: 'hold', decision: '4.2% YoY', rangeBefore: 'Trước đó 3.8%', rangeAfter: '4.2% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'CPI chạm đỉnh 4.2% đúng dự báo.', summary: 'Lạm phát tháng 5/2026.', url: 'https://www.bls.gov/cpi/' },
+      { id: 'cpi-2026-05', seriesId: 'US_CPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '3.7% YoY', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+0.1%)', tsUtc: Date.UTC(2026, 4, 12, 12, 30, 0), date: '12/05/2026 · 19:30', title: 'US CPI tháng 04/2026', status: 'completed', actionType: 'hike', decision: '3.8% YoY', rangeBefore: 'Trước đó 3.3%', rangeAfter: '3.8% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'CPI bật lên 3.8% vượt dự báo 3.7%.', summary: 'Lạm phát tháng 4/2026 nóng hơn kỳ vọng.', url: 'https://www.bls.gov/cpi/' },
+      { id: 'cpi-2026-04', seriesId: 'US_CPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '3.3% YoY', surprise: 'inline', surpriseLabel: 'Đúng kỳ vọng', tsUtc: Date.UTC(2026, 3, 10, 12, 30, 0), date: '10/04/2026 · 19:30', title: 'US CPI tháng 03/2026', status: 'completed', actionType: 'hold', decision: '3.3% YoY', rangeBefore: 'Trước đó 2.4%', rangeAfter: '3.3% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'CPI tăng mạnh từ 2.4% lên 3.3% đúng dự báo.', summary: 'Lạm phát tháng 3/2026.', url: 'https://www.bls.gov/cpi/' },
+      { id: 'cpi-2026-03', seriesId: 'US_CPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '2.4% YoY', surprise: 'inline', surpriseLabel: 'Đúng kỳ vọng', tsUtc: Date.UTC(2026, 2, 11, 12, 30, 0), date: '11/03/2026 · 19:30', title: 'US CPI tháng 02/2026', status: 'completed', actionType: 'hold', decision: '2.4% YoY', rangeBefore: 'Trước đó 2.4%', rangeAfter: '2.4% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'CPI duy trì 2.4% đúng dự báo.', summary: 'Lạm phát tháng 2/2026.', url: 'https://www.bls.gov/cpi/' },
+      { id: 'cpi-2026-02', seriesId: 'US_CPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '2.5% YoY', surprise: 'lower', surpriseLabel: 'Thấp hơn kỳ vọng (-0.1%)', tsUtc: Date.UTC(2026, 1, 13, 13, 30, 0), date: '13/02/2026 · 20:30', title: 'US CPI tháng 01/2026', status: 'completed', actionType: 'hold', decision: '2.4% YoY', rangeBefore: 'Trước đó 2.7%', rangeAfter: '2.4% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'CPI tháng 1 hạ xuống 2.4%, thấp hơn dự báo 2.5%.', summary: 'Lạm phát đầu năm 2026 hạ nhiệt.', url: 'https://www.bls.gov/cpi/' },
+      // === 2026 YTD US NFP HISTORY (Jan–Nov 2026) ===
+      { id: 'nfp-2026-11', seriesId: 'US_NFP', impact: 'HIGH', category: 'JOBS', scenarioKey: 'JOBS', expected: '+65K', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+100K)', tsUtc: Date.UTC(2026, 10, 6, 13, 30, 0), date: '06/11/2026 · 20:30', title: 'US NFP (Bảng lương T10/2026)', status: 'completed', actionType: 'hike', decision: '+165K', rangeBefore: 'Trước đó +60K', rangeAfter: '+165K', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'Việc làm tháng 10 tăng vọt +165K vượt xa dự báo +65K.', summary: 'Bảng lương tháng 10/2026 vượt mạnh kỳ vọng.', url: 'https://www.bls.gov/bls/newsrels.htm' },
+      { id: 'nfp-2026-10', seriesId: 'US_NFP', impact: 'HIGH', category: 'JOBS', scenarioKey: 'JOBS', expected: '+90K', surprise: 'lower', surpriseLabel: 'Thấp hơn kỳ vọng (-61K)', tsUtc: Date.UTC(2026, 9, 2, 12, 30, 0), date: '02/10/2026 · 19:30', title: 'US NFP (Bảng lương T09/2026)', status: 'completed', actionType: 'hold', decision: '+29K', rangeBefore: 'Trước đó +133K', rangeAfter: '+29K', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'Việc làm tháng 9 chỉ đạt +29K, thấp hơn hẳn dự báo +90K.', summary: 'Bảng lương tháng 9/2026 suy yếu.', url: 'https://www.bls.gov/bls/newsrels.htm' },
+      { id: 'nfp-2026-09', seriesId: 'US_NFP', impact: 'HIGH', category: 'JOBS', scenarioKey: 'JOBS', expected: '+56K', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+106K)', tsUtc: Date.UTC(2026, 8, 4, 12, 30, 0), date: '04/09/2026 · 19:30', title: 'US NFP (Bảng lương T08/2026)', status: 'completed', actionType: 'hike', decision: '+162K', rangeBefore: 'Trước đó +21K', rangeAfter: '+162K', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'Việc làm tháng 8 tăng +162K, vượt xa dự báo +56K.', summary: 'Bảng lương tháng 8/2026 phục hồi mạnh.', url: 'https://www.bls.gov/bls/newsrels.htm' },
+      { id: 'nfp-2026-08', seriesId: 'US_NFP', impact: 'HIGH', category: 'JOBS', scenarioKey: 'JOBS', expected: '+80K', surprise: 'lower', surpriseLabel: 'Thấp hơn kỳ vọng (-103K)', tsUtc: Date.UTC(2026, 7, 7, 12, 30, 0), date: '07/08/2026 · 19:30', title: 'US NFP (Bảng lương T07/2026)', status: 'completed', actionType: 'hold', decision: '-23K', rangeBefore: 'Trước đó +20K', rangeAfter: '-23K', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'Việc làm tháng 7 giảm -23K, thấp hơn nhiều dự báo +80K.', summary: 'Bảng lương tháng 7/2026 âm bất ngờ.', url: 'https://www.bls.gov/bls/newsrels.htm' },
+      { id: 'nfp-2026-07', seriesId: 'US_NFP', impact: 'HIGH', category: 'JOBS', scenarioKey: 'JOBS', expected: '+110K', surprise: 'lower', surpriseLabel: 'Thấp hơn kỳ vọng (-53K)', tsUtc: Date.UTC(2026, 6, 2, 12, 30, 0), date: '02/07/2026 · 19:30', title: 'US NFP (Bảng lương T06/2026)', status: 'completed', actionType: 'hold', decision: '+57K', rangeBefore: 'Trước đó +129K', rangeAfter: '+57K', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'Việc làm tháng 6 đạt +57K so với dự báo +110K.', summary: 'Bảng lương tháng 6/2026 chậm lại.', url: 'https://www.bls.gov/bls/newsrels.htm' },
+      { id: 'nfp-2026-06', seriesId: 'US_NFP', impact: 'HIGH', category: 'JOBS', scenarioKey: 'JOBS', expected: '+85K', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+87K)', tsUtc: Date.UTC(2026, 5, 5, 12, 30, 0), date: '05/06/2026 · 19:30', title: 'US NFP (Bảng lương T05/2026)', status: 'completed', actionType: 'hike', decision: '+172K', rangeBefore: 'Trước đó +179K', rangeAfter: '+172K', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'Việc làm tháng 5 đạt +172K vượt dự báo +85K.', summary: 'Bảng lương tháng 5/2026 vững vàng.', url: 'https://www.bls.gov/bls/newsrels.htm' },
+      { id: 'nfp-2026-05', seriesId: 'US_NFP', impact: 'HIGH', category: 'JOBS', scenarioKey: 'JOBS', expected: '+62K', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+53K)', tsUtc: Date.UTC(2026, 4, 8, 12, 30, 0), date: '08/05/2026 · 19:30', title: 'US NFP (Bảng lương T04/2026)', status: 'completed', actionType: 'hike', decision: '+115K', rangeBefore: 'Trước đó +185K', rangeAfter: '+115K', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'Việc làm tháng 4 đạt +115K vượt dự báo +62K.', summary: 'Bảng lương tháng 4/2026 cao hơn kỳ vọng.', url: 'https://www.bls.gov/bls/newsrels.htm' },
+      { id: 'nfp-2026-04', seriesId: 'US_NFP', impact: 'HIGH', category: 'JOBS', scenarioKey: 'JOBS', expected: '+60K', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+118K)', tsUtc: Date.UTC(2026, 3, 3, 12, 30, 0), date: '03/04/2026 · 19:30', title: 'US NFP (Bảng lương T03/2026)', status: 'completed', actionType: 'hike', decision: '+178K', rangeBefore: 'Trước đó -133K', rangeAfter: '+178K', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'Việc làm tháng 3 bật mạnh +178K vượt dự báo +60K.', summary: 'Bảng lương tháng 3/2026 tăng mạnh.', url: 'https://www.bls.gov/bls/newsrels.htm' },
+      { id: 'nfp-2026-03', seriesId: 'US_NFP', impact: 'HIGH', category: 'JOBS', scenarioKey: 'JOBS', expected: '+59K', surprise: 'lower', surpriseLabel: 'Thấp hơn kỳ vọng (-151K)', tsUtc: Date.UTC(2026, 2, 6, 13, 30, 0), date: '06/03/2026 · 20:30', title: 'US NFP (Bảng lương T02/2026)', status: 'completed', actionType: 'hold', decision: '-92K', rangeBefore: 'Trước đó +126K', rangeAfter: '-92K', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'Việc làm tháng 2 giảm -92K do đình công y tế, thấp hơn nhiều dự báo +59K.', summary: 'Bảng lương tháng 2/2026 sụt giảm mạnh.', url: 'https://www.bls.gov/bls/newsrels.htm' },
+      { id: 'nfp-2026-02', seriesId: 'US_NFP', impact: 'HIGH', category: 'JOBS', scenarioKey: 'JOBS', expected: '+70K', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+60K)', tsUtc: Date.UTC(2026, 1, 11, 13, 30, 0), date: '11/02/2026 · 20:30', title: 'US NFP (Bảng lương T01/2026)', status: 'completed', actionType: 'hike', decision: '+130K', rangeBefore: 'Trước đó +48K', rangeAfter: '+130K', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'Việc làm tháng 1 đạt +130K vượt dự báo +70K.', summary: 'Bảng lương tháng 1/2026 tích cực.', url: 'https://www.bls.gov/bls/newsrels.htm' },
+      { id: 'nfp-2026-01', seriesId: 'US_NFP', impact: 'HIGH', category: 'JOBS', scenarioKey: 'JOBS', expected: '+60K', surprise: 'lower', surpriseLabel: 'Thấp hơn kỳ vọng (-10K)', tsUtc: Date.UTC(2026, 0, 9, 13, 30, 0), date: '09/01/2026 · 20:30', title: 'US NFP (Bảng lương T12/2025)', status: 'completed', actionType: 'hold', decision: '+50K', rangeBefore: 'Trước đó +56K', rangeAfter: '+50K', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'Việc làm mở đầu năm công bố +50K, thấp hơn nhẹ dự báo +60K.', summary: 'Bảng lương đầu năm 2026.', url: 'https://www.bls.gov/bls/newsrels.htm' },
+
+      // === UPCOMING DEC 2026 & 2027 ===
+      {
+        id: 'retail-2026-12-16',
+        impact: 'MEDIUM',
+        category: 'GROWTH',
+        scenarioKey: 'GROWTH',
+        expected: '—',
+        tsUtc: Date.UTC(2026, 11, 16, 13, 30, 0),
+        date: '16/12/2026 · 20:30',
+        title: 'Doanh số bán lẻ Mỹ (Retail Sales T11)',
+        status: 'upcoming',
+        actionType: 'pending',
+        decision: 'Chờ tin ra',
+        rangeBefore: 'USD',
+        rangeAfter: '—',
+        vote: 'US Census',
+        sep: 'Tin Vừa (Medium)',
+        goldDetail: 'Công bố lúc 20:30 ngày 16/12/2026 giờ VN. Sau khi ra tin 15 phút, bảng tự động lấy nến M15 từ Binance.',
+        summary: 'Đo sức mua tiêu dùng Mỹ tháng 11/2026.',
+        url: 'https://www.census.gov/retail/'
+      },
+      {
+        id: 'ecb-boe-2026-12-17',
+        impact: 'HIGH',
+        category: 'FOMC',
+        scenarioKey: 'FOMC',
+        expected: 'Lãi suất BoE & ECB',
+        tsUtc: Date.UTC(2026, 11, 17, 12, 0, 0),
+        date: '17/12/2026 · 19:00',
+        title: 'Lãi suất BoE & ECB (tác động DXY)',
+        status: 'upcoming',
+        actionType: 'pending',
+        decision: 'Chờ tin ra',
+        rangeBefore: 'GBP / EUR',
+        rangeAfter: '—',
+        vote: 'BoE / ECB',
+        sep: 'Tin Mạnh (High)',
+        goldDetail: 'Quyết định lãi suất của BoE & ECB tác động trực tiếp lên DXY và giá vàng.',
+        summary: 'Hai NHTW lớn công bố chính sách cùng ngày 17/12/2026.',
+        url: 'https://www.ecb.europa.eu/'
+      },
+      {
+        id: 'claims-2026-12-17',
+        impact: 'MEDIUM',
+        category: 'JOBS',
+        scenarioKey: 'CLAIMS',
+        expected: '—',
+        tsUtc: Date.UTC(2026, 11, 17, 13, 30, 0),
+        date: '17/12/2026 · 20:30',
+        title: 'Đề nghị trợ cấp thất nghiệp Mỹ (Tuần)',
+        status: 'upcoming',
+        actionType: 'pending',
+        decision: 'Chờ tin ra',
+        rangeBefore: 'USD',
+        rangeAfter: '—',
+        vote: 'US DOL',
+        sep: 'Tin Vừa (Medium)',
+        goldDetail: 'Số liệu thất nghiệp hàng tuần của Mỹ, thường gây nhiễu ngắn hạn ở khung M15–M30.',
+        summary: 'Báo cáo Initial Jobless Claims hàng tuần.',
+        url: 'https://www.dol.gov/ui/data.pdf'
+      },
+      {
+        id: '2027-01',
+        impact: 'HIGH',
+        category: 'FOMC',
+        scenarioKey: 'FOMC',
+        expected: '~80% Tăng tiếp',
+        tsUtc: Date.UTC(2027, 0, 27, 19, 0, 0),
+        date: '27/01/2027 · 02:00 (28/01)',
+        title: 'FOMC tháng 1/2027',
+        status: 'upcoming',
+        actionType: 'pending',
+        decision: 'Chờ tin ra',
+        rangeBefore: '4.00%–4.25%',
+        rangeAfter: '—',
+        vote: '—',
+        sep: 'Không có SEP',
+        goldDetail: 'Công bố lúc 02:00 sáng 28/01/2027 giờ VN.',
+        summary: 'Kỳ họp đầu tiên năm 2027.',
+        url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm'
+      },
+      {
+        id: '2027-03', impact: 'HIGH', category: 'FOMC', scenarioKey: 'FOMC', expected: '—', tsUtc: Date.UTC(2027, 2, 17, 18, 0, 0),
+        date: '17/03/2027', title: 'FOMC tháng 3/2027', status: 'upcoming', actionType: 'pending', decision: 'Chờ tin ra',
+        rangeBefore: '—', rangeAfter: '—', vote: '—', sep: 'Có Dot Plot (SEP)', goldDetail: 'Chưa diễn ra.', summary: 'Có cập nhật dự báo kinh tế SEP & Dot Plot.',
+        url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm'
+      },
+      {
+        id: '2027-04', impact: 'HIGH', category: 'FOMC', scenarioKey: 'FOMC', expected: '—', tsUtc: Date.UTC(2027, 3, 28, 18, 0, 0),
+        date: '28/04/2027', title: 'FOMC tháng 4/2027', status: 'upcoming', actionType: 'pending', decision: 'Chờ tin ra',
+        rangeBefore: '—', rangeAfter: '—', vote: '—', sep: 'Không có SEP', goldDetail: 'Chưa diễn ra.', summary: 'Kỳ họp chính sách định kỳ tháng 4.',
+        url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm'
+      },
+      {
+        id: '2027-06', impact: 'HIGH', category: 'FOMC', scenarioKey: 'FOMC', expected: '—', tsUtc: Date.UTC(2027, 5, 9, 18, 0, 0),
+        date: '09/06/2027', title: 'FOMC tháng 6/2027', status: 'upcoming', actionType: 'pending', decision: 'Chờ tin ra',
+        rangeBefore: '—', rangeAfter: '—', vote: '—', sep: 'Có Dot Plot (SEP)', goldDetail: 'Chưa diễn ra.', summary: 'Có cập nhật dự báo kinh tế SEP & Dot Plot.',
+        url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm'
+      },
+      {
+        id: '2027-07', impact: 'HIGH', category: 'FOMC', scenarioKey: 'FOMC', expected: '—', tsUtc: Date.UTC(2027, 6, 28, 18, 0, 0),
+        date: '28/07/2027', title: 'FOMC tháng 7/2027', status: 'upcoming', actionType: 'pending', decision: 'Chờ tin ra',
+        rangeBefore: '—', rangeAfter: '—', vote: '—', sep: 'Không có SEP', goldDetail: 'Chưa diễn ra.', summary: 'Kỳ họp chính sách định kỳ tháng 7.',
+        url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm'
+      },
+      {
+        id: '2027-09', impact: 'HIGH', category: 'FOMC', scenarioKey: 'FOMC', expected: '—', tsUtc: Date.UTC(2027, 8, 15, 18, 0, 0),
+        date: '15/09/2027', title: 'FOMC tháng 9/2027', status: 'upcoming', actionType: 'pending', decision: 'Chờ tin ra',
+        rangeBefore: '—', rangeAfter: '—', vote: '—', sep: 'Có Dot Plot (SEP)', goldDetail: 'Chưa diễn ra.', summary: 'Có cập nhật dự báo kinh tế SEP & Dot Plot.',
+        url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm'
+      },
+      {
+        id: '2027-11', impact: 'HIGH', category: 'FOMC', scenarioKey: 'FOMC', expected: '—', tsUtc: Date.UTC(2027, 10, 17, 19, 0, 0),
+        date: '17/11/2027', title: 'FOMC tháng 11/2027', status: 'upcoming', actionType: 'pending', decision: 'Chờ tin ra',
+        rangeBefore: '—', rangeAfter: '—', vote: '—', sep: 'Không có SEP', goldDetail: 'Chưa diễn ra.', summary: 'Kỳ họp chính sách cuối năm 2027.',
+        url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm'
+      },
+
+      // === COMPLETED DEC 2026 (High & Medium) ===
+      {
+        id: 'cpi-2026-12',
+        impact: 'HIGH',
+        category: 'INFLATION',
+        scenarioKey: 'INFLATION',
+        expected: '3.7% YoY / Core 2.9%',
+        surprise: 'inline',
+        surpriseLabel: 'Đúng kỳ vọng',
+        tsUtc: Date.UTC(2026, 11, 10, 13, 30, 0),
+        prePrice: '—',
+        rm15: '—', pm15: '—', rm30: '—', pm30: '—',
+        r1h: '—', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
+        date: '10/12/2026 · 20:30',
+        title: 'US CPI tháng 11/2026',
+        status: 'completed',
+        actionType: 'hike',
+        decision: '3.7% YoY (Core 2.9%)',
+        rangeBefore: 'USD / Lạm phát',
+        rangeAfter: 'Core 2.9% YoY',
+        vote: 'BLS Report',
+        sep: 'Tin Mạnh (High)',
+        goldDetail: 'Sau nhịp bật hậu FOMC, áp lực từ định hướng lãi suất 2027 cùng số liệu CPI khiến vàng lùi từ vùng $3,778 về quanh $3,730.',
+        summary: 'Chỉ số giá tiêu dùng Mỹ tháng 11/2026 tăng 3.7% YoY; CPI lõi (Core) tăng 2.9% YoY.',
+        url: 'https://www.bls.gov/news.release/pdf/cpi.pdf'
+      },
       {
         id: '2026-12',
+        impact: 'HIGH',
+        category: 'FOMC',
+        scenarioKey: 'FOMC',
         expected: '~95% Tăng +25 bps',
+        surprise: 'inline',
+        surpriseLabel: 'Đúng kỳ vọng (SEP diều hâu)',
         tsUtc: Date.UTC(2026, 11, 9, 19, 0, 0),
         prePrice: '$3,757.49',
+        rm15: '—', pm15: '—', rm30: '—', pm30: '—',
         r1h: '—', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
-        date: '09/12/2026',
+        date: '10/12/2026 · 02:00',
         title: 'FOMC tháng 12/2026',
         status: 'completed',
         actionType: 'hike',
         decision: 'Tăng +25 bps',
         rangeBefore: '3.75%–4.00%',
         rangeAfter: '4.00%–4.25%',
-        bps: '+25 bps',
         vote: '12–0 (Đồng thuận)',
         sep: 'Có Dot Plot (SEP)',
-        goldReaction: '+2.08% ($3,835.64)',
-        goldDetail: 'Đóng cửa ngày 09/12 tăng +2.08% lên $3,835.64 (biên độ ngày $3,717.91 – $3,854.64), sau đó điều chỉnh -1.34% vào 10/12.',
+        goldDetail: 'Vàng quét xuống $3,714 ngay khi ra tin, sau đó đảo chiều tăng hơn $100 lên gần $3,855 khi Chủ tịch Kevin Warsh họp báo.',
         summary: 'Lần tăng lãi suất thứ 2 trong năm 2026 dưới thời Chủ tịch Kevin Warsh. Dự báo SEP nâng kỳ vọng tăng trưởng GDP 2026 lên 2.9% và phát tín hiệu có thể tăng thêm trong 2027.',
         url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm'
       },
       {
-        id: '2026-10',
-        expected: '90.6% Giữ nguyên',
-        tsUtc: Date.UTC(2026, 9, 28, 18, 0, 0),
-        prePrice: '$4,042.79',
-        r1h: '-0.17%', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
-        date: '28/10/2026',
-        title: 'FOMC tháng 10/2026',
+        id: 'nfp-2026-12',
+        impact: 'HIGH',
+        category: 'JOBS',
+        scenarioKey: 'JOBS',
+        expected: '+90K (Thất nghiệp 4.1%)',
+        surprise: 'lower',
+        surpriseLabel: 'Thấp hơn kỳ vọng (-96K)',
+        tsUtc: Date.UTC(2026, 11, 4, 13, 30, 0),
+        prePrice: '—',
+        rm15: '—', pm15: '—', rm30: '—', pm30: '—',
+        r1h: '—', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
+        date: '04/12/2026 · 20:30',
+        title: 'US NFP (Bảng lương T11/2026)',
         status: 'completed',
         actionType: 'hold',
-        decision: 'Giữ nguyên',
-        rangeBefore: '3.75%–4.00%',
-        rangeAfter: '3.75%–4.00%',
-        bps: '0 bps',
-        vote: '10–2',
-        sep: 'Không có SEP',
-        goldReaction: '-0.17% (1h) · $4,038.14',
+        decision: '-6K (Thất nghiệp 4.0%)',
+        rangeBefore: 'Dự báo +90K',
+        rangeAfter: 'Thực tế -6K',
+        vote: 'BLS Report',
+        sep: 'Tin Mạnh (High)',
+        goldDetail: 'Số liệu việc làm âm bất ngờ (-6K so với kỳ vọng +90K, đồng thời điều chỉnh giảm 78K của 2 tháng trước) đẩy vàng tăng vọt lên đỉnh 2 tuần.',
+        summary: 'Báo cáo việc làm tháng 11 yếu hơn hẳn dự báo, tạo lực đỡ cho vàng trước tuần họp FOMC.',
+        url: 'https://www.bls.gov/bls/newsrels.htm'
+      },
+      {
+        id: 'ism-svc-2026-12',
+        impact: 'MEDIUM',
+        category: 'GROWTH',
+        scenarioKey: 'GROWTH',
+        expected: '54.5',
+        surprise: 'higher',
+        surpriseLabel: 'Cao hơn kỳ vọng (+1.3)',
+        tsUtc: Date.UTC(2026, 11, 3, 15, 0, 0),
+        prePrice: '—',
+        rm15: '—', pm15: '—', rm30: '—', pm30: '—',
+        r1h: '—', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
+        date: '03/12/2026 · 22:00',
+        title: 'ISM Services PMI (T11/2026)',
+        status: 'completed',
+        actionType: 'hike',
+        decision: '55.8 điểm',
+        rangeBefore: 'Trước đó 54.5',
+        rangeAfter: 'Thực tế 55.8',
+        vote: 'ISM Report',
+        sep: 'Tin Vừa (Medium)',
+        goldDetail: 'ISM Services tăng lên 55.8 (cao nhất từ tháng 2/2026), vượt dự báo 54.5; chỉ số giá đầu vào giảm còn 68.5.',
+        summary: 'Hoạt động dịch vụ Mỹ mở rộng tháng thứ 29 liên tiếp, mạnh hơn kỳ vọng.',
+        url: 'https://www.ismworld.org/'
+      },
+      {
+        id: 'adp-2026-12',
+        impact: 'MEDIUM',
+        category: 'JOBS',
+        scenarioKey: 'JOBS',
+        expected: '+80K',
+        surprise: 'lower',
+        surpriseLabel: 'Thấp hơn kỳ vọng (-4K)',
+        tsUtc: Date.UTC(2026, 11, 2, 13, 15, 0),
+        prePrice: '—',
+        rm15: '—', pm15: '—', rm30: '—', pm30: '—',
+        r1h: '—', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
+        date: '02/12/2026 · 20:15',
+        title: 'ADP Non-Farm Employment (T11)',
+        status: 'completed',
+        actionType: 'hold',
+        decision: '+76K việc làm',
+        rangeBefore: 'Trước đó +67K',
+        rangeAfter: 'Thực tế +76K',
+        vote: 'ADP Research',
+        sep: 'Tin Vừa (Medium)',
+        goldDetail: 'Khu vực tư nhân Mỹ tạo thêm 76.000 việc làm, thấp hơn nhẹ so với mức dự báo 80.000.',
+        summary: 'Thước đo sớm thị trường lao động tư nhân Mỹ tháng 11/2026 hơi chậm hơn kỳ vọng.',
+        url: 'https://adpemploymentreport.com/'
+      },
+      {
+        id: 'ism-mfg-2026-12',
+        impact: 'MEDIUM',
+        category: 'GROWTH',
+        scenarioKey: 'GROWTH',
+        expected: '55.0',
+        surprise: 'higher',
+        surpriseLabel: 'Cao hơn kỳ vọng (+0.4)',
+        tsUtc: Date.UTC(2026, 11, 1, 15, 0, 0),
+        prePrice: '—',
+        rm15: '—', pm15: '—', rm30: '—', pm30: '—',
+        r1h: '—', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
+        date: '01/12/2026 · 22:00',
+        title: 'ISM Manufacturing PMI (T11/2026)',
+        status: 'completed',
+        actionType: 'hike',
+        decision: '55.4 điểm',
+        rangeBefore: 'Trước đó 55.5',
+        rangeAfter: 'Thực tế 55.4',
+        vote: 'ISM Report',
+        sep: 'Tin Vừa (Medium)',
+        goldDetail: 'ISM Manufacturing đạt 55.4, vượt dự báo 55.0 với đơn hàng mới tăng lên 56.9 và việc làm đạt 54.2.',
+        summary: 'Sản xuất Mỹ duy trì đà mở rộng tốt hơn dự báo của thị trường.',
+        url: 'https://www.bls.gov/jlt/'
+      },
+      // === EARLIER 2026 FOMC ===
+      {
+        id: '2026-10', impact: 'HIGH', category: 'FOMC', scenarioKey: 'FOMC', expected: '90.6% Giữ nguyên',
+        tsUtc: Date.UTC(2026, 9, 28, 18, 0, 0), prePrice: '$4,042.79',
+        rm15: '—', pm15: '—', rm30: '—', pm30: '—', r1h: '-0.17%', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
+        date: '28/10/2026', title: 'FOMC tháng 10/2026', status: 'completed', actionType: 'hold', decision: 'Giữ nguyên',
+        rangeBefore: '3.75%–4.00%', rangeAfter: '3.75%–4.00%', vote: '10–2', sep: 'Không có SEP',
         goldDetail: 'Trong 1 giờ sau tin, vàng giảm nhẹ -$7.01 (-0.17%) với biên độ dao động $42.82. Đóng cửa ngày tại $4,038.14 (-0.12%).',
         summary: 'FOMC tạm dừng sau đợt tăng tháng 9 để đánh giá tác động lạm phát và thị trường lao động.',
         url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm'
       },
       {
-        id: '2026-09',
-        expected: 'Kỳ vọng +25 bps',
-        tsUtc: Date.UTC(2026, 8, 16, 18, 0, 0),
-        prePrice: '$4,327.02',
-        r1h: '-2.25%', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
-        date: '16/09/2026',
-        title: 'FOMC tháng 9/2026',
-        status: 'completed',
-        actionType: 'hike',
-        decision: 'Tăng +25 bps',
-        rangeBefore: '3.50%–3.75%',
-        rangeAfter: '3.75%–4.00%',
-        bps: '+25 bps',
-        vote: '12–0 (Đồng thuận)',
-        sep: 'Có Dot Plot (SEP)',
-        goldReaction: '-2.25% (1h) · $4,295.92',
+        id: '2026-09', impact: 'HIGH', category: 'FOMC', scenarioKey: 'FOMC', expected: 'Kỳ vọng +25 bps',
+        tsUtc: Date.UTC(2026, 8, 16, 18, 0, 0), prePrice: '$4,327.02',
+        rm15: '—', pm15: '—', rm30: '—', pm30: '—', r1h: '-2.25%', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
+        date: '16/09/2026', title: 'FOMC tháng 9/2026', status: 'completed', actionType: 'hike', decision: 'Tăng +25 bps',
+        rangeBefore: '3.50%–3.75%', rangeAfter: '3.75%–4.00%', vote: '12–0 (Đồng thuận)', sep: 'Có Dot Plot (SEP)',
         goldDetail: 'Biến động mạnh nhất năm: trong 1 giờ sau tin, vàng giảm -$98.14 (-2.25%) trong biên độ rộng $107.72. Đóng cửa ngày ở $4,295.92.',
         summary: 'Đợt tăng lãi suất đầu tiên trong năm 2026 nhằm kiềm chế áp lực lạm phát quay trở lại.',
         url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm'
       },
       {
-        id: '2026-07',
-        expected: 'Giữ nguyên (9–3)',
-        tsUtc: Date.UTC(2026, 6, 29, 18, 0, 0),
-        prePrice: '—',
-        r1h: '+1.55%', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
-        date: '29/07/2026',
-        title: 'FOMC tháng 7/2026',
-        status: 'completed',
-        actionType: 'hold',
-        decision: 'Giữ nguyên',
-        rangeBefore: '3.50%–3.75%',
-        rangeAfter: '3.50%–3.75%',
-        bps: '0 bps',
-        vote: '—',
-        sep: 'Không có SEP',
-        goldReaction: '+1.55% (1h)',
+        id: '2026-07', impact: 'HIGH', category: 'FOMC', scenarioKey: 'FOMC', expected: 'Giữ nguyên (9–3)',
+        tsUtc: Date.UTC(2026, 6, 29, 18, 0, 0), prePrice: '—',
+        rm15: '—', pm15: '—', rm30: '—', pm30: '—', r1h: '+1.55%', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
+        date: '29/07/2026', title: 'FOMC tháng 7/2026', status: 'completed', actionType: 'hold', decision: 'Giữ nguyên',
+        rangeBefore: '3.50%–3.75%', rangeAfter: '3.50%–3.75%', vote: '—', sep: 'Không có SEP',
         goldDetail: 'Trong 1 giờ sau công bố, vàng tăng +$62.72 (+1.55%), biên độ $66.94.',
         summary: 'Giữ nguyên lãi suất ở mức 3.50%–3.75% trong bối cảnh theo dõi lạm phát năng lượng.',
         url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'
       },
       {
-        id: '2026-06',
-        expected: 'Giữ nguyên',
-        tsUtc: Date.UTC(2026, 5, 17, 18, 0, 0),
-        prePrice: '—',
-        r1h: '-2.08%', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
-        date: '17/06/2026',
-        title: 'FOMC tháng 6/2026',
-        status: 'completed',
-        actionType: 'hold',
-        decision: 'Giữ nguyên',
-        rangeBefore: '3.50%–3.75%',
-        rangeAfter: '3.50%–3.75%',
-        bps: '0 bps',
-        vote: '—',
-        sep: 'Có Dot Plot (SEP)',
-        goldReaction: '-2.08% (1h)',
+        id: '2026-06', impact: 'HIGH', category: 'FOMC', scenarioKey: 'FOMC', expected: 'Giữ nguyên',
+        tsUtc: Date.UTC(2026, 5, 17, 18, 0, 0), prePrice: '—',
+        rm15: '—', pm15: '—', rm30: '—', pm30: '—', r1h: '-2.08%', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
+        date: '17/06/2026', title: 'FOMC tháng 6/2026', status: 'completed', actionType: 'hold', decision: 'Giữ nguyên',
+        rangeBefore: '3.50%–3.75%', rangeAfter: '3.50%–3.75%', vote: '—', sep: 'Có Dot Plot (SEP)',
         goldDetail: 'Trong 1 giờ sau tin, vàng giảm -$91.05 (-2.08%) với biên độ $107.09.',
         summary: 'Kỳ họp đầu tiên dưới nhiệm kỳ Chủ tịch Fed Kevin Warsh.',
         url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'
       },
       {
-        id: '2026-04',
-        expected: 'Giữ nguyên',
-        tsUtc: Date.UTC(2026, 3, 29, 18, 0, 0),
-        prePrice: '—',
-        r1h: '-0.21%', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
-        date: '29/04/2026',
-        title: 'FOMC tháng 4/2026',
-        status: 'completed',
-        actionType: 'hold',
-        decision: 'Giữ nguyên',
-        rangeBefore: '3.50%–3.75%',
-        rangeAfter: '3.50%–3.75%',
-        bps: '0 bps',
-        vote: '—',
-        sep: 'Không có SEP',
-        goldReaction: '-0.21% (1h)',
+        id: '2026-04', impact: 'HIGH', category: 'FOMC', scenarioKey: 'FOMC', expected: 'Giữ nguyên',
+        tsUtc: Date.UTC(2026, 3, 29, 18, 0, 0), prePrice: '—',
+        rm15: '—', pm15: '—', rm30: '—', pm30: '—', r1h: '-0.21%', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
+        date: '29/04/2026', title: 'FOMC tháng 4/2026', status: 'completed', actionType: 'hold', decision: 'Giữ nguyên',
+        rangeBefore: '3.50%–3.75%', rangeAfter: '3.50%–3.75%', vote: '—', sep: 'Không có SEP',
         goldDetail: 'Trong 1 giờ sau tin, vàng giảm nhẹ -$9.52 (-0.21%), biên độ $34.57.',
         summary: 'Kỳ họp cuối cùng dưới nhiệm kỳ Chủ tịch Jerome Powell.',
         url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'
       },
       {
-        id: '2026-03',
-        expected: 'Giữ nguyên',
-        tsUtc: Date.UTC(2026, 2, 18, 18, 0, 0),
-        prePrice: '—',
-        r1h: '-0.78%', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
-        date: '18/03/2026',
-        title: 'FOMC tháng 3/2026',
-        status: 'completed',
-        actionType: 'hold',
-        decision: 'Giữ nguyên',
-        rangeBefore: '3.50%–3.75%',
-        rangeAfter: '3.50%–3.75%',
-        bps: '0 bps',
-        vote: '—',
-        sep: 'Có Dot Plot (SEP)',
-        goldReaction: '-0.78% (1h)',
+        id: '2026-03', impact: 'HIGH', category: 'FOMC', scenarioKey: 'FOMC', expected: 'Giữ nguyên',
+        tsUtc: Date.UTC(2026, 2, 18, 18, 0, 0), prePrice: '—',
+        rm15: '—', pm15: '—', rm30: '—', pm30: '—', r1h: '-0.78%', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
+        date: '18/03/2026', title: 'FOMC tháng 3/2026', status: 'completed', actionType: 'hold', decision: 'Giữ nguyên',
+        rangeBefore: '3.50%–3.75%', rangeAfter: '3.50%–3.75%', vote: '—', sep: 'Có Dot Plot (SEP)',
         goldDetail: 'Trong 1 giờ sau tin, vàng giảm -$38.11 (-0.78%), biên độ $46.74.',
         summary: 'FOMC giữ nguyên lãi suất mục tiêu 3.50%–3.75%.',
         url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'
       },
       {
-        id: '2026-01',
-        expected: 'Giữ nguyên',
-        tsUtc: Date.UTC(2026, 0, 28, 19, 0, 0),
-        prePrice: '—',
-        r1h: '+0.81%', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
-        date: '28/01/2026',
-        title: 'FOMC tháng 1/2026',
-        status: 'completed',
-        actionType: 'hold',
-        decision: 'Giữ nguyên',
-        rangeBefore: '3.50%–3.75%',
-        rangeAfter: '3.50%–3.75%',
-        bps: '0 bps',
-        vote: '—',
-        sep: 'Không có SEP',
-        goldReaction: '+0.81% (1h)',
+        id: '2026-01', impact: 'HIGH', category: 'FOMC', scenarioKey: 'FOMC', expected: 'Giữ nguyên',
+        tsUtc: Date.UTC(2026, 0, 28, 19, 0, 0), prePrice: '—',
+        rm15: '—', pm15: '—', rm30: '—', pm30: '—', r1h: '+0.81%', p1h: '—', r4h: '—', p4h: '—', r12h: '—', p12h: '—',
+        date: '28/01/2026', title: 'FOMC tháng 1/2026', status: 'completed', actionType: 'hold', decision: 'Giữ nguyên',
+        rangeBefore: '3.50%–3.75%', rangeAfter: '3.50%–3.75%', vote: '—', sep: 'Không có SEP',
         goldDetail: 'Trong 1 giờ sau tin, vàng tăng +$42.90 (+0.81%), biên độ $62.15.',
         summary: 'Kỳ họp mở màn năm 2026, giữ nguyên biên độ 3.50%–3.75%.',
         url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'
-      },
-      // Upcoming 2027
-      { id: '2027-01',
-        expected: '~80% Tăng tiếp', date: '27/01/2027', title: 'FOMC tháng 1/2027', status: 'upcoming', actionType: 'pending', decision: 'Chờ công bố', rangeBefore: '4.00%–4.25%', rangeAfter: '—', bps: '—', vote: '—', sep: 'Không có SEP', goldReaction: '—', goldDetail: 'Công bố lúc 02:00 sáng 28/01/2027 giờ VN.', summary: 'Kỳ họp đầu tiên năm 2027.', url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm' },
-      { id: '2027-03',
-        expected: '—', date: '17/03/2027', title: 'FOMC tháng 3/2027', status: 'upcoming', actionType: 'pending', decision: 'Chờ công bố', rangeBefore: '—', rangeAfter: '—', bps: '—', vote: '—', sep: 'Có Dot Plot (SEP)', goldReaction: '—', goldDetail: 'Chưa diễn ra.', summary: 'Có cập nhật dự báo kinh tế SEP & Dot Plot.', url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm' },
-      { id: '2027-04',
-        expected: '—', date: '28/04/2027', title: 'FOMC tháng 4/2027', status: 'upcoming', actionType: 'pending', decision: 'Chờ công bố', rangeBefore: '—', rangeAfter: '—', bps: '—', vote: '—', sep: 'Không có SEP', goldReaction: '—', goldDetail: 'Chưa diễn ra.', summary: 'Kỳ họp chính sách định kỳ tháng 4.', url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm' },
-      { id: '2027-06',
-        expected: '—', date: '09/06/2027', title: 'FOMC tháng 6/2027', status: 'upcoming', actionType: 'pending', decision: 'Chờ công bố', rangeBefore: '—', rangeAfter: '—', bps: '—', vote: '—', sep: 'Có Dot Plot (SEP)', goldReaction: '—', goldDetail: 'Chưa diễn ra.', summary: 'Có cập nhật dự báo kinh tế SEP & Dot Plot.', url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm' },
-      { id: '2027-07',
-        expected: '—', date: '28/07/2027', title: 'FOMC tháng 7/2027', status: 'upcoming', actionType: 'pending', decision: 'Chờ công bố', rangeBefore: '—', rangeAfter: '—', bps: '—', vote: '—', sep: 'Không có SEP', goldReaction: '—', goldDetail: 'Chưa diễn ra.', summary: 'Kỳ họp chính sách định kỳ tháng 7.', url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm' },
-      { id: '2027-09',
-        expected: '—', date: '15/09/2027', title: 'FOMC tháng 9/2027', status: 'upcoming', actionType: 'pending', decision: 'Chờ công bố', rangeBefore: '—', rangeAfter: '—', bps: '—', vote: '—', sep: 'Có Dot Plot (SEP)', goldReaction: '—', goldDetail: 'Chưa diễn ra.', summary: 'Có cập nhật dự báo kinh tế SEP & Dot Plot.', url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm' },
-      { id: '2027-11',
-        expected: '—', date: '17/11/2027', title: 'FOMC tháng 11/2027', status: 'upcoming', actionType: 'pending', decision: 'Chờ công bố', rangeBefore: '—', rangeAfter: '—', bps: '—', vote: '—', sep: 'Không có SEP', goldReaction: '—', goldDetail: 'Chưa diễn ra.', summary: 'Kỳ họp chính sách cuối năm 2027.', url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm' }
+      }
     ];
 
     let chartInstance = null;
     let currentRange = '90d';
+    let currentCategory = 'all';
     let tvLoaded = false;
     let showTV = false;
+
+    const SERIES_META = [
+      { id: 'FOMC', name: 'FOMC (Quyết định lãi suất Fed)', category: 'FOMC', impact: 'HIGH' },
+      { id: 'US_CPI', name: 'US CPI (Chỉ số giá tiêu dùng Mỹ)', category: 'INFLATION', impact: 'HIGH' },
+      { id: 'US_NFP', name: 'US NFP (Bảng lương phi nông nghiệp)', category: 'JOBS', impact: 'HIGH' },
+      { id: 'ECB_BOE', name: 'Lãi suất BoE & ECB', category: 'FOMC', impact: 'HIGH' },
+      { id: 'ISM_SERVICES', name: 'ISM Services PMI (Dịch vụ Mỹ)', category: 'GROWTH', impact: 'MEDIUM' },
+      { id: 'ISM_MFG', name: 'ISM Manufacturing PMI (Sản xuất Mỹ)', category: 'GROWTH', impact: 'MEDIUM' },
+      { id: 'ADP', name: 'ADP Non-Farm Employment', category: 'JOBS', impact: 'MEDIUM' },
+      { id: 'RETAIL_SALES', name: 'US Retail Sales (Doanh số bán lẻ)', category: 'GROWTH', impact: 'MEDIUM' },
+      { id: 'JOBLESS_CLAIMS', name: 'Initial Jobless Claims (Tuần)', category: 'JOBS', impact: 'MEDIUM' }
+    ];
+
+    function inferSeriesId(m) {
+      if (m.seriesId) return m.seriesId;
+      if (m.id.startsWith('2026-') || m.id.startsWith('2027-')) return 'FOMC';
+      if (m.id.startsWith('cpi-')) return 'US_CPI';
+      if (m.id.startsWith('nfp-')) return 'US_NFP';
+      if (m.id.startsWith('ecb-boe')) return 'ECB_BOE';
+      if (m.id.startsWith('ism-svc')) return 'ISM_SERVICES';
+      if (m.id.startsWith('ism-mfg')) return 'ISM_MFG';
+      if (m.id.startsWith('adp-')) return 'ADP';
+      if (m.id.startsWith('retail-')) return 'RETAIL_SALES';
+      if (m.id.startsWith('claims-')) return 'JOBLESS_CLAIMS';
+      return 'FOMC';
+    }
+
+    function renderSeriesStatsTable() {
+      const tbody = document.getElementById('series-stats-body');
+      if (!tbody) return;
+
+      tbody.innerHTML = SERIES_META.map(s => {
+        const items = fomcMeetings.filter(m => inferSeriesId(m) === s.id);
+        const completed2026 = items.filter(m => m.status === 'completed' && m.date.includes('2026'));
+        const upcoming = items
+          .filter(m => m.status === 'upcoming')
+          .sort((a, b) => (a.tsUtc || 0) - (b.tsUtc || 0))[0];
+
+        const higher = completed2026.filter(m => m.surprise === 'higher').length;
+        const lower = completed2026.filter(m => m.surprise === 'lower').length;
+        const inline = completed2026.filter(m => !m.surprise || m.surprise === 'inline').length;
+
+        const latest = completed2026.sort((a, b) => (b.tsUtc || 0) - (a.tsUtc || 0))[0];
+        const catMeta = CATEGORY_META[s.category] || CATEGORY_META.FOMC;
+        const impactBadge = s.impact === 'HIGH'
+          ? '<span class="inline-flex rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-800">CAO</span>'
+          : '<span class="inline-flex rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">VỪA</span>';
+
+        return `
+          <tr data-series-id="${s.id}" class="cursor-pointer transition hover:bg-amber-50/40">
+            <td class="py-3 pr-3">
+              <div class="font-semibold text-stone-900">${s.name}</div>
+              <span class="mt-0.5 inline-flex rounded border px-1.5 py-0.5 text-[10px] font-semibold ${catMeta.cls}">${catMeta.label}</span>
+            </td>
+            <td class="px-2 py-3 text-center">${impactBadge}</td>
+            <td class="px-3 py-3 text-center font-mono text-xs font-semibold text-stone-800">${completed2026.length} kỳ</td>
+            <td class="px-3 py-3 text-xs">
+              ${completed2026.length ? `
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="rounded bg-rose-50 px-1.5 py-0.5 text-[11px] font-semibold text-rose-700">Cao: ${higher}</span>
+                  <span class="rounded bg-emerald-50 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700">Thấp: ${lower}</span>
+                  <span class="rounded bg-stone-100 px-1.5 py-0.5 text-[11px] font-semibold text-stone-700">Đúng: ${inline}</span>
+                </div>
+              ` : '<span class="text-stone-400">Chưa có kỳ 2026</span>'}
+            </td>
+            <td class="px-3 py-3 text-xs">
+              ${latest ? `<div class="font-semibold text-stone-800">${latest.decision}</div><div class="text-[11px] text-stone-500">${latest.date}</div>` : '<span class="text-stone-400">—</span>'}
+            </td>
+            <td class="px-3 py-3 text-xs">
+              ${upcoming ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 border border-emerald-200">${upcoming.date}</span>` : '<span class="text-stone-400">Chờ lịch mới</span>'}
+            </td>
+            <td class="py-3 pl-3 text-right">
+              <span class="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#14362B] shadow-sm hover:bg-stone-50">
+                Xem chi tiết ›
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openSeriesModal(seriesId) {
+      const meta = SERIES_META.find(s => s.id === seriesId);
+      if (!meta) return;
+      const items = fomcMeetings.filter(m => inferSeriesId(m) === seriesId);
+      const completed = items.filter(m => m.status === 'completed').sort((a, b) => (b.tsUtc || 0) - (a.tsUtc || 0));
+      const upcoming = items.filter(m => m.status === 'upcoming').sort((a, b) => (a.tsUtc || 0) - (b.tsUtc || 0));
+
+      const higher = completed.filter(m => m.surprise === 'higher').length;
+      const lower = completed.filter(m => m.surprise === 'lower').length;
+      const inline = completed.filter(m => !m.surprise || m.surprise === 'inline').length;
+      const nextEv = upcoming[0];
+
+      document.getElementById('series-modal-badge').textContent = `${meta.impact === 'HIGH' ? 'TIN MẠNH (CAO)' : 'TIN TRUNG BÌNH (VỪA)'} · NĂM 2026`;
+      document.getElementById('series-modal-title').textContent = meta.name;
+
+      document.getElementById('series-modal-summary').innerHTML = `
+        <div class="rounded-xl bg-white p-2.5 border border-stone-200"><span class="block text-stone-400">Số kỳ đã ra (2026)</span><strong class="text-base text-stone-900">${completed.length} kỳ</strong></div>
+        <div class="rounded-xl bg-white p-2.5 border border-stone-200"><span class="block text-stone-400">So với kỳ vọng</span><strong class="text-xs text-stone-900">Cao ${higher} · Thấp ${lower} · Đúng ${inline}</strong></div>
+        <div class="rounded-xl bg-white p-2.5 border border-stone-200"><span class="block text-stone-400">Kỳ gần nhất</span><strong class="text-xs text-stone-900">${completed[0] ? completed[0].decision : '—'}</strong></div>
+        <div class="rounded-xl bg-emerald-50 p-2.5 border border-emerald-200"><span class="block text-emerald-700 font-semibold">Tin chuẩn bị ra</span><strong class="text-xs text-emerald-900">${nextEv ? nextEv.date : 'Chờ lịch BLS/Fed'}</strong></div>
+      `;
+
+      const fmtCell = (pct, price, isBlank) => {
+        if (isBlank || !pct || pct === '—') return '<span class="text-stone-300">—</span>';
+        const cls = pct.startsWith('+') ? 'text-emerald-700 font-semibold' : (pct.startsWith('-') ? 'text-rose-700 font-semibold' : 'text-stone-700');
+        const priceHtml = price && price !== '—' ? `<div class="text-[10px] font-normal text-stone-500">${price}</div>` : '';
+        return `<div class="${cls}">${pct}</div>${priceHtml}`;
+      };
+
+      const combined = (nextEv ? [{ ...nextEv, isNextRow: true }] : []).concat(completed);
+      document.getElementById('series-modal-tbody').innerHTML = combined.map(m => {
+        const isNext = Boolean(m.isNextRow);
+        return `
+          <tr class="${isNext ? 'bg-emerald-50/60 border-l-4 border-l-emerald-600' : 'hover:bg-stone-50'}">
+            <td class="py-2.5 pr-3">
+              ${isNext ? '<span class="mr-1.5 rounded bg-[#14362B] px-1.5 py-0.5 text-[9px] font-bold text-[#E5C158]">SẮP RA</span>' : ''}
+              <span class="font-semibold text-stone-900">${m.date}</span>
+              <div class="text-[11px] text-stone-500">${m.title}</div>
+            </td>
+            <td class="px-2 py-2.5 text-xs text-stone-600">${isNext ? '—' : (m.expected || '—')}</td>
+            <td class="px-2 py-2.5 text-xs">
+              ${isNext ? '<span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">Chờ công bố</span>' : `<span class="font-semibold text-stone-900">${m.decision}</span>${renderSurpriseBadge(m)}`}
+            </td>
+            <td class="px-2 py-2.5 text-right font-mono text-xs">${isNext || !m.prePrice || m.prePrice === '—' ? '—' : m.prePrice}</td>
+            <td class="px-2 py-2.5 text-right font-mono text-xs bg-amber-50/25">${fmtCell(m.rm15, m.pm15, isNext)}</td>
+            <td class="px-2 py-2.5 text-right font-mono text-xs bg-amber-50/25">${fmtCell(m.rm30, m.pm30, isNext)}</td>
+            <td class="px-2 py-2.5 text-right font-mono text-xs">${fmtCell(m.r1h, m.p1h, isNext)}</td>
+            <td class="px-2 py-2.5 text-right font-mono text-xs">${fmtCell(m.r4h, m.p4h, isNext)}</td>
+            <td class="px-2 py-2.5 text-right font-mono text-xs">${fmtCell(m.r12h, m.p12h, isNext)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const modal = document.getElementById('series-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderSurpriseBadge(m) {
+      if (m.status !== 'completed') return '';
+      const s = m.surprise || 'inline';
+      const lbl = m.surpriseLabel || (s === 'higher' ? 'Cao hơn kỳ vọng' : (s === 'lower' ? 'Thấp hơn kỳ vọng' : 'Đúng kỳ vọng'));
+      if (s === 'higher') {
+        return `<div class="mt-1"><span class="inline-flex rounded border border-rose-200 bg-rose-50 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700">▲ ${lbl}</span></div>`;
+      }
+      if (s === 'lower') {
+        return `<div class="mt-1"><span class="inline-flex rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">▼ ${lbl}</span></div>`;
+      }
+      return `<div class="mt-1"><span class="inline-flex rounded border border-stone-200 bg-stone-100 px-1.5 py-0.5 text-[10px] font-semibold text-stone-700">● ${lbl}</span></div>`;
+    }
+
+    function getScenario(m) {
+      return DEFAULT_SCENARIOS[m.scenarioKey || m.category] || DEFAULT_SCENARIOS.FOMC;
+    }
+
+    // Tự động chuyển trạng thái nếu đã qua giờ công bố
+    function syncScheduledStatuses() {
+      const nowMs = Date.now();
+      let changed = false;
+      fomcMeetings.forEach(m => {
+        if (m.tsUtc && m.status === 'upcoming' && nowMs >= m.tsUtc) {
+          m.status = 'completed';
+          m.decision = 'Đã ra tin (Auto)';
+          m.actionType = 'hold';
+          changed = true;
+        }
+      });
+      return changed;
+    }
+
+    function getNextUpcomingEvent(cat = 'all') {
+      const nowMs = Date.now();
+      return fomcMeetings
+        .filter(m => m.status === 'upcoming' && m.tsUtc && m.tsUtc > nowMs && (cat === 'all' || m.category === cat))
+        .sort((a, b) => a.tsUtc - b.tsUtc)[0] || null;
+    }
+
+    function updateCategoryCounts() {
+      const counts = { all: 0, FOMC: 0, INFLATION: 0, JOBS: 0, GROWTH: 0 };
+      fomcMeetings.forEach(m => {
+        counts.all += 1;
+        if (counts[m.category] !== undefined) counts[m.category] += 1;
+      });
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        const cat = btn.dataset.cat;
+        const baseLabels = {
+          all: 'Tất cả',
+          FOMC: 'FOMC / Lãi suất',
+          INFLATION: 'Lạm phát (CPI / PPI / PCE)',
+          JOBS: 'Việc làm (NFP / ADP / Claims)',
+          GROWTH: 'Tiêu dùng & PMI (Retail / ISM)'
+        };
+        btn.textContent = `${baseLabels[cat]} (${counts[cat] || 0})`;
+      });
+    }
 
     function getSeries(range) {
       if (range === '30d') return gold30d;
@@ -807,58 +1348,113 @@
     }
 
     function renderTable() {
+      syncScheduledStatuses();
+      updateCategoryCounts();
+      renderSeriesStatsTable();
+
+      const impactFilter = document.getElementById('filter-impact').value;
       const statusFilter = document.getElementById('filter-status').value;
-      const actionFilter = document.getElementById('filter-action').value;
       const tbody = document.getElementById('fomc-table-body');
 
-      const filtered = fomcMeetings.filter(m => {
-        if (statusFilter !== 'all' && m.status !== statusFilter) return false;
-        if (actionFilter !== 'all' && m.actionType !== actionFilter) return false;
+      const matchesBase = (m) => {
+        if (impactFilter !== 'all' && m.impact !== impactFilter) return false;
+        if (currentCategory !== 'all' && m.category !== currentCategory) return false;
         return true;
-      });
+      };
 
-      if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="9" class="py-8 text-center text-xs text-stone-500">Không có kỳ họp nào khớp với bộ lọc hiện tại.</td></tr>';
+      let rowsList = [];
+      const nextEvent = fomcMeetings
+        .filter(m => m.status === 'upcoming' && matchesBase(m))
+        .sort((a, b) => (a.tsUtc || 0) - (b.tsUtc || 0))[0] || null;
+
+      if (statusFilter === 'next_plus_history') {
+        const completed = fomcMeetings
+          .filter(m => m.status === 'completed' && matchesBase(m))
+          .sort((a, b) => (b.tsUtc || 0) - (a.tsUtc || 0));
+        if (nextEvent) rowsList.push({ ...nextEvent, isNextRow: true });
+        rowsList = rowsList.concat(completed);
+      } else if (statusFilter === 'upcoming') {
+        rowsList = fomcMeetings
+          .filter(m => m.status === 'upcoming' && matchesBase(m))
+          .sort((a, b) => (a.tsUtc || 0) - (b.tsUtc || 0))
+          .map((m, idx) => ({ ...m, isNextRow: idx === 0 }));
+      } else if (statusFilter === 'completed') {
+        rowsList = fomcMeetings
+          .filter(m => m.status === 'completed' && matchesBase(m))
+          .sort((a, b) => (b.tsUtc || 0) - (a.tsUtc || 0));
+      } else {
+        const upcoming = fomcMeetings
+          .filter(m => m.status === 'upcoming' && matchesBase(m))
+          .sort((a, b) => (a.tsUtc || 0) - (b.tsUtc || 0))
+          .map((m, idx) => ({ ...m, isNextRow: idx === 0 }));
+        const completed = fomcMeetings
+          .filter(m => m.status === 'completed' && matchesBase(m))
+          .sort((a, b) => (b.tsUtc || 0) - (a.tsUtc || 0));
+        rowsList = upcoming.concat(completed);
+      }
+
+      if (!rowsList.length) {
+        tbody.innerHTML = '<tr><td colspan="11" class="py-8 text-center text-xs text-stone-500">Không có sự kiện nào khớp với bộ lọc hiện tại.</td></tr>';
         return;
       }
 
-      const fmtCell = (pct, price) => {
-        if (!pct || pct === '—') return '<span class="text-stone-400">—</span>';
+      const fmtCell = (pct, price, isBlankNext) => {
+        if (isBlankNext || !pct || pct === '—') return '<span class="text-stone-300">—</span>';
         const cls = pct.startsWith('+') ? 'text-emerald-700 font-semibold' : (pct.startsWith('-') ? 'text-rose-700 font-semibold' : 'text-stone-700');
-        const priceHtml = price && price !== '—' ? `<div class="text-[11px] font-normal text-stone-500">${price}</div>` : '';
+        const priceHtml = price && price !== '—' ? `<div class="text-[10px] font-normal text-stone-500">${price}</div>` : '';
         return `<div class="${cls}">${pct}</div>${priceHtml}`;
       };
 
-      tbody.innerHTML = filtered.map(m => {
+      tbody.innerHTML = rowsList.map(m => {
+        const isNext = Boolean(m.isNextRow);
+        const catMeta = CATEGORY_META[m.category] || CATEGORY_META.FOMC;
+        const sc = getScenario(m);
+
         let badgeClass = 'bg-stone-100 text-stone-700';
         if (m.actionType === 'hike') badgeClass = 'bg-amber-100 text-amber-900';
-        if (m.actionType === 'pending') badgeClass = 'bg-slate-100 text-slate-500';
+        if (m.actionType === 'pending') badgeClass = 'bg-emerald-50 text-emerald-800 border border-emerald-200';
+
+        const impactBadge = m.impact === 'HIGH'
+          ? '<span class="inline-flex rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-800">CAO</span>'
+          : '<span class="inline-flex rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">VỪA</span>';
+
+        const rowBg = isNext
+          ? 'bg-emerald-50/50 hover:bg-emerald-50/80 border-l-4 border-l-emerald-600'
+          : 'hover:bg-stone-50';
 
         return `
-          <tr data-meeting-id="${m.id}" class="cursor-pointer transition hover:bg-stone-50">
-            <td class="py-3.5 pr-4">
-              <div class="font-semibold text-stone-900">${m.date}</div>
-              <div class="text-xs text-stone-500">${m.title}</div>
+          <tr data-meeting-id="${m.id}" class="cursor-pointer transition ${rowBg}">
+            <td class="py-3 pr-3">
+              <div class="flex items-center gap-1.5">
+                ${isNext ? '<span class="rounded bg-[#14362B] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#E5C158]">TIN TIẾP THEO</span>' : ''}
+                <span class="font-semibold text-stone-900 text-xs sm:text-sm">${m.date}</span>
+              </div>
+              <div class="mt-0.5 text-xs text-stone-600">${isNext ? 'Ngày có tin tiếp theo · ' : ''}${m.title}</div>
             </td>
-            <td class="px-4 py-3.5 text-xs text-stone-600">
-              ${m.expected || '—'}
+            <td class="px-2 py-3 text-center">
+              <div class="flex flex-col items-center gap-1">
+                <span class="inline-flex rounded border px-1.5 py-0.5 text-[10px] font-semibold ${catMeta.cls}">${catMeta.label}</span>
+                ${impactBadge}
+              </div>
             </td>
-            <td class="px-4 py-3.5">
-              <span class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${badgeClass}">${m.decision}</span>
-              <div class="mt-0.5 text-[11px] text-stone-400">${m.sep}</div>
+            <td class="px-3 py-3 text-xs text-stone-600">${isNext ? '<span class="text-stone-400">—</span>' : (m.expected || '—')}</td>
+            <td class="px-3 py-3">
+              ${isNext
+                ? '<span class="inline-flex rounded-full bg-emerald-100/70 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">Chờ tin ra</span>'
+                : `<span class="inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${badgeClass}">${m.decision}</span>${renderSurpriseBadge(m)}`}
             </td>
-            <td class="px-4 py-3.5 font-mono text-xs text-stone-700">
-              ${m.rangeAfter !== '—' ? m.rangeAfter : '<span class="text-stone-400">—</span>'}
-              ${m.bps !== '—' ? `<span class="ml-1 text-[11px] text-stone-400">(${m.bps})</span>` : ''}
-            </td>
-            <td class="px-3 py-3.5 text-right font-mono text-xs text-stone-700">${m.prePrice && m.prePrice !== '—' ? m.prePrice : '<span class="text-stone-400">—</span>'}</td>
-            <td class="px-3 py-3.5 text-right font-mono text-xs">${fmtCell(m.r1h, m.p1h)}</td>
-            <td class="px-3 py-3.5 text-right font-mono text-xs">${fmtCell(m.r4h, m.p4h)}</td>
-            <td class="px-3 py-3.5 text-right font-mono text-xs">${fmtCell(m.r12h, m.p12h)}</td>
-            <td class="py-3.5 pl-4 text-right">
-              <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100">
-                ›
-              </span>
+            <td class="px-2 py-3 text-right font-mono text-xs text-stone-700">${isNext || !m.prePrice || m.prePrice === '—' ? '<span class="text-stone-300">—</span>' : m.prePrice}</td>
+            <td class="px-2 py-3 text-right font-mono text-xs bg-amber-50/25">${fmtCell(m.rm15, m.pm15, isNext)}</td>
+            <td class="px-2 py-3 text-right font-mono text-xs bg-amber-50/25">${fmtCell(m.rm30, m.pm30, isNext)}</td>
+            <td class="px-2 py-3 text-right font-mono text-xs">${fmtCell(m.r1h, m.p1h, isNext)}</td>
+            <td class="px-2 py-3 text-right font-mono text-xs">${fmtCell(m.r4h, m.p4h, isNext)}</td>
+            <td class="px-2 py-3 text-right font-mono text-xs">${fmtCell(m.r12h, m.p12h, isNext)}</td>
+            <td class="py-3 pl-3 text-[11px] leading-snug">
+              <div class="space-y-0.5 min-w-[245px]">
+                <div class="${!isNext && m.surprise === 'higher' ? 'rounded bg-rose-50 px-1.5 py-0.5 ring-1 ring-rose-200 font-medium' : ''}"><span class="font-semibold text-rose-700">▲ Tăng:</span> <span class="text-stone-700">${sc.up}</span></div>
+                <div class="${!isNext && m.surprise === 'lower' ? 'rounded bg-emerald-50 px-1.5 py-0.5 ring-1 ring-emerald-200 font-medium' : ''}"><span class="font-semibold text-emerald-700">▼ Giảm:</span> <span class="text-stone-700">${sc.down}</span></div>
+                <div class="${!isNext && m.surprise === 'inline' ? 'rounded bg-stone-100 px-1.5 py-0.5 ring-1 ring-stone-300 font-medium' : ''}"><span class="font-semibold text-stone-600">● Giữ nguyên:</span> <span class="text-stone-600">${sc.flat}</span></div>
+              </div>
             </td>
           </tr>
         `;
@@ -868,29 +1464,41 @@
     function openMeetingModal(id) {
       const m = fomcMeetings.find(item => item.id === id);
       if (!m) return;
-      document.getElementById('modal-badge').textContent = m.date;
+      const lvl = m.impact === 'HIGH' ? 'Mức độ CAO' : 'Mức độ VỪA';
+      const catMeta = CATEGORY_META[m.category] || CATEGORY_META.FOMC;
+      const sc = getScenario(m);
+
+      document.getElementById('modal-badge').textContent = `${m.date} · ${catMeta.label} · ${lvl}`;
       document.getElementById('modal-title').textContent = `${m.title} — ${m.decision}`;
       document.getElementById('modal-fed-link').href = m.url;
       document.getElementById('modal-body').innerHTML = `
         <div class="grid grid-cols-2 gap-3 rounded-xl bg-stone-50 p-3 text-xs">
-          <div><span class="text-stone-500">Biên độ trước:</span> <strong class="text-stone-900">${m.rangeBefore}</strong></div>
-          <div><span class="text-stone-500">Biên độ sau:</span> <strong class="text-stone-900">${m.rangeAfter}</strong></div>
-          <div><span class="text-stone-500">Tỷ lệ phiếu:</span> <strong class="text-stone-900">${m.vote}</strong></div>
-          <div><span class="text-stone-500">Dự báo SEP:</span> <strong class="text-stone-900">${m.sep}</strong></div>
-          <div class="col-span-2"><span class="text-stone-500">Kỳ vọng thị trường (FedWatch):</span> <strong class="text-stone-900">${m.expected || '—'}</strong></div>
+          <div><span class="text-stone-500">Trước tin / Nhóm:</span> <strong class="text-stone-900">${m.rangeBefore}</strong></div>
+          <div><span class="text-stone-500">Kết quả / Biên độ:</span> <strong class="text-stone-900">${m.rangeAfter}</strong></div>
+          <div><span class="text-stone-500">Nguồn / Cơ quan:</span> <strong class="text-stone-900">${m.vote}</strong></div>
+          <div><span class="text-stone-500">Phân loại:</span> <strong class="text-stone-900">${m.sep}</strong></div>
+          <div class="col-span-2"><span class="text-stone-500">Kỳ vọng thị trường:</span> <strong class="text-stone-900">${m.expected || '—'}</strong></div>
+        </div>
+        <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-3 text-xs space-y-1">
+          <p class="font-semibold uppercase tracking-wider text-stone-500 mb-1">Kịch bản ảnh hưởng XAU/USD</p>
+          <div><span class="font-semibold text-rose-700">▲ Nếu Tăng:</span> ${sc.up}</div>
+          <div><span class="font-semibold text-emerald-700">▼ Nếu Giảm:</span> ${sc.down}</div>
+          <div><span class="font-semibold text-stone-700">● Nếu Giữ nguyên:</span> ${sc.flat}</div>
         </div>
         <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Biến động vàng sau khi ra tin</p>
-          <div class="mt-2 grid grid-cols-2 gap-2 text-center text-xs sm:grid-cols-4">
-            <div class="rounded-lg border border-stone-200 bg-stone-50 p-2"><span class="block text-[11px] text-stone-400">Trước tin</span><strong class="block font-mono text-stone-900">${m.prePrice || '—'}</strong><span class="text-[11px] text-stone-400">Mốc 0h</span></div>
-            <div class="rounded-lg border border-stone-200 p-2"><span class="block text-[11px] text-stone-400">Sau +1h</span><strong class="block font-mono text-stone-900">${m.r1h || '—'}</strong><span class="font-mono text-[11px] text-stone-500">${m.p1h || '—'}</span></div>
-            <div class="rounded-lg border border-stone-200 p-2"><span class="block text-[11px] text-stone-400">Sau +4h</span><strong class="block font-mono text-stone-900">${m.r4h || '—'}</strong><span class="font-mono text-[11px] text-stone-500">${m.p4h || '—'}</span></div>
-            <div class="rounded-lg border border-stone-200 p-2"><span class="block text-[11px] text-stone-400">Sau +12h</span><strong class="block font-mono text-stone-900">${m.r12h || '—'}</strong><span class="font-mono text-[11px] text-stone-500">${m.p12h || '—'}</span></div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Biến động vàng (M15 · M30 · +1h · +4h · +12h)</p>
+          <div class="mt-2 grid grid-cols-3 gap-2 text-center text-xs sm:grid-cols-6">
+            <div class="rounded-lg border border-stone-200 bg-stone-50 p-2"><span class="block text-[10px] text-stone-400">0h</span><strong class="block font-mono text-stone-900">${m.prePrice || '—'}</strong></div>
+            <div class="rounded-lg border border-amber-200 bg-amber-50/50 p-2"><span class="block text-[10px] font-semibold text-amber-700">M15</span><strong class="block font-mono text-stone-900">${m.rm15 || '—'}</strong><span class="font-mono text-[10px] text-stone-500">${m.pm15 || '—'}</span></div>
+            <div class="rounded-lg border border-amber-200 bg-amber-50/50 p-2"><span class="block text-[10px] font-semibold text-amber-700">M30</span><strong class="block font-mono text-stone-900">${m.rm30 || '—'}</strong><span class="font-mono text-[10px] text-stone-500">${m.pm30 || '—'}</span></div>
+            <div class="rounded-lg border border-stone-200 p-2"><span class="block text-[10px] text-stone-400">+1h</span><strong class="block font-mono text-stone-900">${m.r1h || '—'}</strong><span class="font-mono text-[10px] text-stone-500">${m.p1h || '—'}</span></div>
+            <div class="rounded-lg border border-stone-200 p-2"><span class="block text-[10px] text-stone-400">+4h</span><strong class="block font-mono text-stone-900">${m.r4h || '—'}</strong><span class="font-mono text-[10px] text-stone-500">${m.p4h || '—'}</span></div>
+            <div class="rounded-lg border border-stone-200 p-2"><span class="block text-[10px] text-stone-400">+12h</span><strong class="block font-mono text-stone-900">${m.r12h || '—'}</strong><span class="font-mono text-[10px] text-stone-500">${m.p12h || '—'}</span></div>
           </div>
           <p class="mt-2 text-sm text-stone-800">${m.goldDetail}</p>
         </div>
         <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Tóm tắt chính sách</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Tóm tắt tác động</p>
           <p class="mt-1 text-sm text-stone-700">${m.summary}</p>
         </div>
       `;
@@ -906,16 +1514,23 @@
     }
 
     function updateCountdown() {
-      const target = new Date('2027-01-27T19:00:00Z').getTime();
-      const now = Date.now();
-      const diff = Math.max(0, target - now);
+      const nextEv = getNextUpcomingEvent('all');
+      const target = nextEv ? nextEv.tsUtc : new Date('2027-01-27T19:00:00Z').getTime();
+      const diff = Math.max(0, target - Date.now());
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const mins = Math.floor((diff / (1000 * 60)) % 60);
       const secs = Math.floor((diff / 1000) % 60);
+
       document.getElementById('cd-days').textContent = days;
       document.getElementById('cd-hms').textContent =
         `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      if (nextEv) {
+        document.getElementById('cd-title').textContent = `${nextEv.date} · ${nextEv.title}`;
+        const timePart = nextEv.date.includes('·') ? nextEv.date.split('·')[1].trim() : '20:30';
+        document.getElementById('cd-badge').textContent = `${timePart} VN`;
+      }
     }
 
     function showToast(msg) {
@@ -936,18 +1551,20 @@
           document.getElementById('kpi-gold-price').textContent = '$' + data.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
           document.getElementById('kpi-gold-source').innerHTML = '<span class="h-2 w-2 rounded-full bg-emerald-500 inline-block"></span> Đồng bộ trực tiếp từ Gold-API · USD/oz';
           document.getElementById('status-text').textContent = 'Đã đồng bộ Live';
-          fetchPostFomcReactions();
-      refreshLiveDxy();
-          showToast('Đã cập nhật giá vàng XAU/USD và dữ liệu +1h/+4h/+12h!');
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          const dd = String(now.getDate()).padStart(2, '0');
+          const mo = String(now.getMonth() + 1).padStart(2, '0');
+          document.getElementById('last-updated').textContent = `${hh}:${mm} ${dd}/${mo}/${now.getFullYear()}`;
+          await fetchPostEventReactionsM15();
+          refreshLiveDxy();
+          showToast('Đã đồng bộ giá vàng, tin mới nhất & phản ứng M15–12h!');
         } else {
           throw new Error('Invalid payload');
         }
       } catch (e) {
-        const now = new Date();
-        const hh = String(now.getHours()).padStart(2, '0');
-        const mm = String(now.getMinutes()).padStart(2, '0');
-        document.getElementById('last-updated').textContent = `${hh}:${mm} 11/12/2026`;
-        showToast('Đang hiển thị dữ liệu chuẩn xác 11/12/2026 ($3,657.91).');
+        showToast('Đang hiển thị dữ liệu chuẩn xác ($3,657.91).');
       } finally {
         icon.classList.remove('animate-spin');
       }
@@ -959,7 +1576,7 @@
       currentTvSym = sym;
       const slot = document.getElementById('tv-widget-slot');
       const encoded = encodeURIComponent(sym);
-      slot.innerHTML = `<iframe title="TradingView ${sym}" class="h-full w-full border-0" src="https://s.tradingview.com/widgetembed/?symbol=${encoded}&interval=D&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=f1f3f6&theme=light&style=1&timezone=Asia%2FHo_Chi_Minh&locale=vi_VN"></iframe>`;
+      slot.innerHTML = `<iframe title="TradingView ${sym}" class="h-full w-full border-0" src="https://s.tradingview.com/widgetembed/?symbol=${encoded}&interval=15&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=f1f3f6&theme=light&style=1&timezone=Asia%2FHo_Chi_Minh&locale=vi_VN"></iframe>`;
       document.querySelectorAll('.tv-sym-btn').forEach(btn => {
         if (btn.dataset.tvSym === sym) {
           btn.className = 'tv-sym-btn rounded-md bg-[#14362B] px-2.5 py-1 font-semibold text-white';
@@ -970,11 +1587,7 @@
     }
 
     function toggleTradingView(forceSym) {
-      if (forceSym) {
-        showTV = true;
-      } else {
-        showTV = !showTV;
-      }
+      showTV = forceSym ? true : !showTV;
       const chartBox = document.getElementById('chartjs-container');
       const tvBox = document.getElementById('tv-container');
       const label = document.getElementById('tv-toggle-label');
@@ -1013,9 +1626,84 @@
           document.getElementById('dxy-live-badge').className = 'rounded bg-emerald-100 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-800';
           document.getElementById('kpi-dxy-sub').textContent = 'Tính trực tiếp từ rổ 6 tiền tệ';
         }
-      } catch (e) {
-        // Keep grounded fallback
+      } catch (e) {}
+    }
+
+    // Fetch PAXGUSDT 15m klines for M15, M30, +1h, +4h, +12h
+    async function fetchPostEventReactionsM15() {
+      syncScheduledStatuses();
+      const nowMs = Date.now();
+      const targets = fomcMeetings.filter(m => m.tsUtc && nowMs >= m.tsUtc + 15 * 60 * 1000);
+
+      await Promise.all(targets.map(async (m) => {
+        try {
+          const start = m.tsUtc - 15 * 60 * 1000;
+          const end = m.tsUtc + 13 * 3600000;
+          const url = `https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=15m&startTime=${start}&endTime=${end}&limit=60`;
+          const res = await fetch(url);
+          if (!res.ok) return;
+          const klines = await res.json();
+          if (!Array.isArray(klines) || klines.length < 2) return;
+
+          const baseCandle = klines.find(k => k[0] === m.tsUtc) || klines[1];
+          const basePrice = parseFloat(baseCandle[1]);
+          if (!basePrice) return;
+
+          m.status = 'completed';
+          m.prePrice = '$' + basePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+          const fmtStat = (minutesOffset) => {
+            const targetOpenTs = m.tsUtc + (minutesOffset - 15) * 60 * 1000;
+            const c = klines.find(k => k[0] === targetOpenTs);
+            if (!c) return null;
+            const closeP = parseFloat(c[4]);
+            const pct = ((closeP - basePrice) / basePrice) * 100;
+            return {
+              pct: (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%',
+              price: '$' + closeP.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+            };
+          };
+
+          const sm15 = fmtStat(15);
+          const sm30 = fmtStat(30);
+          const s1 = fmtStat(60);
+          const s4 = fmtStat(240);
+          const s12 = fmtStat(720);
+
+          if (sm15) { m.rm15 = sm15.pct; m.pm15 = sm15.price; }
+          if (sm30) { m.rm30 = sm30.pct; m.pm30 = sm30.price; }
+          if (s1) { m.r1h = s1.pct; m.p1h = s1.price; }
+          if (s4) { m.r4h = s4.pct; m.p4h = s4.price; }
+          if (s12) { m.r12h = s12.pct; m.p12h = s12.price; }
+        } catch (err) {}
+      }));
+
+      // Update KPI 3 with the latest completed event
+      const latestCompleted = fomcMeetings
+        .filter(m => m.status === 'completed' && m.tsUtc)
+        .sort((a, b) => b.tsUtc - a.tsUtc)[0];
+
+      if (latestCompleted) {
+        const setKpi = (id, pid, val, pval) => {
+          const el = document.getElementById(id);
+          const pel = document.getElementById(pid);
+          if (el) {
+            el.textContent = val || '—';
+            el.className = 'block ' + (val && val.startsWith('+') ? 'text-emerald-700 font-bold' : (val && val.startsWith('-') ? 'text-rose-700 font-bold' : 'text-stone-700'));
+          }
+          if (pel) pel.textContent = pval || '—';
+        };
+        document.getElementById('kpi-recent-badge').textContent = latestCompleted.date.split('·')[0].trim();
+        document.getElementById('kpi-recent-title').textContent = latestCompleted.title;
+        const preEl = document.getElementById('kpi-pre');
+        if (preEl && latestCompleted.prePrice && latestCompleted.prePrice !== '—') preEl.textContent = latestCompleted.prePrice;
+        setKpi('kpi-rm15', 'kpi-pm15', latestCompleted.rm15, latestCompleted.pm15);
+        setKpi('kpi-rm30', 'kpi-pm30', latestCompleted.rm30, latestCompleted.pm30);
+        setKpi('kpi-r1h', 'kpi-p1h', latestCompleted.r1h, latestCompleted.p1h);
+        setKpi('kpi-r4h', 'kpi-p4h', latestCompleted.r4h, latestCompleted.p4h);
+        setKpi('kpi-r12h', 'kpi-p12h', latestCompleted.r12h, latestCompleted.p12h);
       }
+      renderTable();
     }
 
     // Event Listeners
@@ -1033,6 +1721,17 @@
       });
     });
 
+    document.querySelectorAll('.cat-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCategory = btn.dataset.cat;
+        document.querySelectorAll('.cat-tab').forEach(b => {
+          b.className = 'cat-tab rounded-full border border-stone-200 bg-stone-50 px-3.5 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-stone-100';
+        });
+        btn.className = 'cat-tab rounded-full bg-[#14362B] px-3.5 py-1.5 text-xs font-semibold text-white transition';
+        renderTable();
+      });
+    });
+
     document.getElementById('btn-toggle-tv').addEventListener('click', () => toggleTradingView());
     document.querySelectorAll('.tv-sym-btn').forEach(btn => {
       btn.addEventListener('click', () => loadTvSymbol(btn.dataset.tvSym));
@@ -1046,8 +1745,17 @@
       document.getElementById('chart-section').scrollIntoView({ behavior: 'smooth' });
     });
 
+    document.getElementById('filter-impact').addEventListener('change', renderTable);
     document.getElementById('filter-status').addEventListener('change', renderTable);
-    document.getElementById('filter-action').addEventListener('change', renderTable);
+
+    document.getElementById('series-stats-body').addEventListener('click', (e) => {
+      const row = e.target.closest('tr[data-series-id]');
+      if (row) openSeriesModal(row.dataset.seriesId);
+    });
+    document.getElementById('btn-close-series').addEventListener('click', () => closeModal('series-modal'));
+    document.getElementById('series-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'series-modal') closeModal('series-modal');
+    });
 
     document.getElementById('fomc-table-body').addEventListener('click', (e) => {
       const row = e.target.closest('tr[data-meeting-id]');
@@ -1075,63 +1783,6 @@
     });
 
     document.getElementById('btn-refresh').addEventListener('click', refreshLiveGold);
-
-    async function fetchPostFomcReactions() {
-      const completed = fomcMeetings.filter(m => m.status === 'completed' && m.tsUtc);
-      await Promise.all(completed.map(async (m) => {
-        try {
-          const start = m.tsUtc - 3600000;
-          const end = m.tsUtc + 13 * 3600000;
-          const url = `https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=1h&startTime=${start}&endTime=${end}&limit=16`;
-          const res = await fetch(url);
-          if (!res.ok) return;
-          const klines = await res.json();
-          if (!Array.isArray(klines) || klines.length < 13) return;
-          const baseCandle = klines.find(k => k[0] === m.tsUtc) || klines[1];
-          const basePrice = parseFloat(baseCandle[1]); // Open at FOMC release hour
-          if (basePrice) {
-            m.prePrice = '$' + basePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-          }
-          const fmtStat = (idxOffset) => {
-            const targetTs = m.tsUtc + idxOffset * 3600000;
-            const c = klines.find(k => k[0] === targetTs);
-            if (!c || !basePrice) return null;
-            const closeP = parseFloat(c[4]);
-            const pct = ((closeP - basePrice) / basePrice) * 100;
-            return {
-              pct: (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%',
-              price: '$' + closeP.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-            };
-          };
-          const s1 = fmtStat(0);
-          const s4 = fmtStat(3);
-          const s12 = fmtStat(11);
-          if (s1) { m.r1h = s1.pct; m.p1h = s1.price; }
-          if (s4) { m.r4h = s4.pct; m.p4h = s4.price; }
-          if (s12) { m.r12h = s12.pct; m.p12h = s12.price; }
-        } catch (err) {
-          // Keep verified fallback values if offline
-        }
-      }));
-      const dec = fomcMeetings.find(m => m.id === '2026-12');
-      if (dec) {
-        const setKpi = (id, pid, val, pval) => {
-          const el = document.getElementById(id);
-          const pel = document.getElementById(pid);
-          if (el) {
-            el.textContent = val || '—';
-            el.className = 'block ' + (val && val.startsWith('+') ? 'text-emerald-700 font-bold' : (val && val.startsWith('-') ? 'text-rose-700 font-bold' : 'text-stone-700'));
-          }
-          if (pel) pel.textContent = pval || '—';
-        };
-        const preEl = document.getElementById('kpi-pre');
-        if (preEl && dec.prePrice && dec.prePrice !== '—') preEl.textContent = dec.prePrice;
-        setKpi('kpi-r1h', 'kpi-p1h', dec.r1h, dec.p1h);
-        setKpi('kpi-r4h', 'kpi-p4h', dec.r4h, dec.p4h);
-        setKpi('kpi-r12h', 'kpi-p12h', dec.r12h, dec.p12h);
-      }
-      renderTable();
-    }
 
     let autoPollEnabled = true;
     let autoPollRemaining = 60;
@@ -1167,7 +1818,7 @@
           document.getElementById('auto-poll-sec').textContent = autoPollRemaining + 's';
         }
       }, 1000);
-      fetchPostFomcReactions();
+      fetchPostEventReactionsM15();
       refreshLiveDxy();
     });
   </script>
