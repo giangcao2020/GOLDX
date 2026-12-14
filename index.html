@@ -128,7 +128,7 @@
           <div class="mt-4 border-t border-white/15 pt-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p id="cd-title" class="text-sm font-semibold text-white">16/12/2026 · Doanh số bán lẻ Mỹ (Retail Sales T11)</p>
+                <p id="cd-title" class="text-sm font-semibold text-white">15/12/2026 · 20:30 · US PPI tháng 11/2026</p>
                 <p id="cd-sub" class="text-xs text-emerald-200/75">20:30 giờ Việt Nam · Kỳ FOMC kế tiếp: 27/01/2027</p>
               </div>
               <span class="inline-flex items-center gap-1 rounded-full bg-[#E5C158]/20 px-2.5 py-1 text-xs font-medium text-[#E5C158]">
@@ -680,6 +680,27 @@
         summary: 'Chỉ số giá tiêu dùng Mỹ tháng 12/2026.',
         url: 'https://www.bls.gov/cpi/'
       },
+      {
+        id: 'ppi-2027-01',
+        seriesId: 'US_PPI',
+        impact: 'HIGH',
+        category: 'INFLATION',
+        scenarioKey: 'INFLATION',
+        expected: '—',
+        tsUtc: Date.UTC(2027, 0, 14, 13, 30, 0),
+        date: '14/01/2027 · 20:30',
+        title: 'US PPI tháng 12/2026',
+        status: 'upcoming',
+        actionType: 'pending',
+        decision: 'Chờ tin ra',
+        rangeBefore: 'Chờ kỳ T11/2026',
+        rangeAfter: '—',
+        vote: 'BLS Report',
+        sep: 'Tin Mạnh (High)',
+        goldDetail: 'Công bố lúc 20:30 ngày 14/01/2027 giờ VN.',
+        summary: 'Chỉ số giá sản xuất Mỹ tháng 12/2026.',
+        url: 'https://www.bls.gov/ppi/'
+      },
       // === 2026 YTD US CPI HISTORY (Jan–Oct 2026) ===
       { id: 'cpi-2026-11', seriesId: 'US_CPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '3.9% YoY', surprise: 'inline', surpriseLabel: 'MoM +0.4% (YoY n/a)', tsUtc: Date.UTC(2026, 10, 10, 13, 30, 0), date: '10/11/2026 · 20:30', title: 'US CPI tháng 10/2026', status: 'completed', actionType: 'hold', decision: '+0.4% MoM', rangeBefore: 'Trước đó 3.7%', rangeAfter: '+0.4% MoM', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'CPI tháng 10 tăng +0.4% MoM.', summary: 'Báo cáo CPI tháng 10/2026.', url: 'https://www.bls.gov/cpi/' },
       { id: 'cpi-2026-10', seriesId: 'US_CPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '3.6% YoY', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+0.1%)', tsUtc: Date.UTC(2026, 9, 14, 12, 30, 0), date: '14/10/2026 · 19:30', title: 'US CPI tháng 09/2026', status: 'completed', actionType: 'hike', decision: '3.7% YoY', rangeBefore: 'Trước đó 3.4%', rangeAfter: '3.7% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'CPI tháng 9 tăng lên 3.7%, cao hơn dự báo 3.6%.', summary: 'Lạm phát Mỹ tháng 9/2026 nhích tăng.', url: 'https://www.bls.gov/cpi/' },
@@ -691,6 +712,19 @@
       { id: 'cpi-2026-04', seriesId: 'US_CPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '3.3% YoY', surprise: 'inline', surpriseLabel: 'Đúng kỳ vọng', tsUtc: Date.UTC(2026, 3, 10, 12, 30, 0), date: '10/04/2026 · 19:30', title: 'US CPI tháng 03/2026', status: 'completed', actionType: 'hold', decision: '3.3% YoY', rangeBefore: 'Trước đó 2.4%', rangeAfter: '3.3% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'CPI tăng mạnh từ 2.4% lên 3.3% đúng dự báo.', summary: 'Lạm phát tháng 3/2026.', url: 'https://www.bls.gov/cpi/' },
       { id: 'cpi-2026-03', seriesId: 'US_CPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '2.4% YoY', surprise: 'inline', surpriseLabel: 'Đúng kỳ vọng', tsUtc: Date.UTC(2026, 2, 11, 12, 30, 0), date: '11/03/2026 · 19:30', title: 'US CPI tháng 02/2026', status: 'completed', actionType: 'hold', decision: '2.4% YoY', rangeBefore: 'Trước đó 2.4%', rangeAfter: '2.4% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'CPI duy trì 2.4% đúng dự báo.', summary: 'Lạm phát tháng 2/2026.', url: 'https://www.bls.gov/cpi/' },
       { id: 'cpi-2026-02', seriesId: 'US_CPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '2.5% YoY', surprise: 'lower', surpriseLabel: 'Thấp hơn kỳ vọng (-0.1%)', tsUtc: Date.UTC(2026, 1, 13, 13, 30, 0), date: '13/02/2026 · 20:30', title: 'US CPI tháng 01/2026', status: 'completed', actionType: 'hold', decision: '2.4% YoY', rangeBefore: 'Trước đó 2.7%', rangeAfter: '2.4% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'CPI tháng 1 hạ xuống 2.4%, thấp hơn dự báo 2.5%.', summary: 'Lạm phát đầu năm 2026 hạ nhiệt.', url: 'https://www.bls.gov/cpi/' },
+      // === 2026 YTD US PPI HISTORY (Jan–Nov 2026) ===
+      { id: 'ppi-2026-11', seriesId: 'US_PPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '6.6% YoY', surprise: 'lower', surpriseLabel: 'Thấp hơn kỳ vọng (-0.1%)', tsUtc: Date.UTC(2026, 10, 13, 13, 30, 0), date: '13/11/2026 · 20:30', title: 'US PPI tháng 10/2026', status: 'completed', actionType: 'hold', decision: '6.5% YoY', rangeBefore: 'Trước đó 6.3%', rangeAfter: '6.5% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'PPI tháng 10 đạt 6.5% YoY (+0.3% MoM), thấp hơn nhẹ dự báo 6.6% YoY.', summary: 'Áp lực giá sản xuất tháng 10/2026 hạ nhiệt nhẹ so với kỳ vọng.', url: 'https://www.bls.gov/ppi/' },
+      { id: 'ppi-2026-10', seriesId: 'US_PPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '5.3% YoY', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+1.0%)', tsUtc: Date.UTC(2026, 9, 15, 12, 30, 0), date: '15/10/2026 · 19:30', title: 'US PPI tháng 09/2026', status: 'completed', actionType: 'hike', decision: '6.3% YoY', rangeBefore: 'Trước đó 5.6%', rangeAfter: '6.3% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'PPI tháng 9 tăng vọt lên 6.3% YoY (+1.3% MoM), vượt xa dự báo 5.3%.', summary: 'Giá sản xuất tháng 9/2026 tăng sốc do nhóm hàng hóa và năng lượng.', url: 'https://www.bls.gov/ppi/' },
+      { id: 'ppi-2026-09', seriesId: 'US_PPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '5.3% YoY', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+0.1%)', tsUtc: Date.UTC(2026, 8, 10, 12, 30, 0), date: '10/09/2026 · 19:30', title: 'US PPI tháng 08/2026', status: 'completed', actionType: 'hike', decision: '5.4% YoY', rangeBefore: 'Trước đó 4.8%', rangeAfter: '5.4% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'PPI tháng 8 nhích lên 5.4% YoY, cao hơn dự báo 5.3%.', summary: 'Lạm phát sản xuất tháng 8/2026 tiếp tục đi lên.', url: 'https://www.bls.gov/ppi/' },
+      { id: 'ppi-2026-08', seriesId: 'US_PPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '4.9% YoY', surprise: 'lower', surpriseLabel: 'Thấp hơn kỳ vọng (-0.2%)', tsUtc: Date.UTC(2026, 7, 13, 12, 30, 0), date: '13/08/2026 · 19:30', title: 'US PPI tháng 07/2026', status: 'completed', actionType: 'hold', decision: '4.7% YoY', rangeBefore: 'Trước đó 5.5%', rangeAfter: '4.7% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'PPI tháng 7 giảm về 4.7% YoY, thấp hơn dự báo 4.9%.', summary: 'Giá sản xuất tháng 7/2026 hạ nhiệt.', url: 'https://www.bls.gov/ppi/' },
+      { id: 'ppi-2026-07', seriesId: 'US_PPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '6.2% YoY', surprise: 'lower', surpriseLabel: 'Thấp hơn kỳ vọng (-0.7%)', tsUtc: Date.UTC(2026, 6, 15, 12, 30, 0), date: '15/07/2026 · 19:30', title: 'US PPI tháng 06/2026', status: 'completed', actionType: 'hold', decision: '5.5% YoY', rangeBefore: 'Trước đó 6.0%', rangeAfter: '5.5% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'PPI tháng 6 hạ xuống 5.5% YoY, thấp hơn đáng kể dự báo 6.2%.', summary: 'Lạm phát đầu vào tháng 6/2026 giảm mạnh.', url: 'https://www.bls.gov/ppi/' },
+      { id: 'ppi-2026-06', seriesId: 'US_PPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '6.4% YoY', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+0.1%)', tsUtc: Date.UTC(2026, 5, 11, 12, 30, 0), date: '11/06/2026 · 19:30', title: 'US PPI tháng 05/2026', status: 'completed', actionType: 'hike', decision: '6.5% YoY', rangeBefore: 'Trước đó 5.7%', rangeAfter: '6.5% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'PPI tháng 5 đạt đỉnh 6.5% YoY, nhỉnh hơn dự báo 6.4%.', summary: 'Giá sản xuất tháng 5/2026 lập đỉnh mới.', url: 'https://www.bls.gov/ppi/' },
+      { id: 'ppi-2026-05', seriesId: 'US_PPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '4.9% YoY', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+1.1%)', tsUtc: Date.UTC(2026, 4, 13, 12, 30, 0), date: '13/05/2026 · 19:30', title: 'US PPI tháng 04/2026', status: 'completed', actionType: 'hike', decision: '6.0% YoY', rangeBefore: 'Trước đó 4.3%', rangeAfter: '6.0% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'PPI tháng 4 nhảy vọt lên 6.0% YoY (+1.4% MoM), vượt xa dự báo 4.9%.', summary: 'Giá sản xuất tháng 4/2026 tăng nóng.', url: 'https://www.bls.gov/ppi/' },
+      { id: 'ppi-2026-04', seriesId: 'US_PPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '4.6% YoY', surprise: 'lower', surpriseLabel: 'Thấp hơn kỳ vọng (-0.6%)', tsUtc: Date.UTC(2026, 3, 14, 12, 30, 0), date: '14/04/2026 · 19:30', title: 'US PPI tháng 03/2026', status: 'completed', actionType: 'hold', decision: '4.0% YoY', rangeBefore: 'Trước đó 3.4%', rangeAfter: '4.0% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'PPI tháng 3 đạt 4.0% YoY, thấp hơn dự báo 4.6%.', summary: 'Áp lực giá sản xuất tháng 3/2026 tăng chậm hơn dự báo.', url: 'https://www.bls.gov/ppi/' },
+      { id: 'ppi-2026-03', seriesId: 'US_PPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '2.9% YoY', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+0.5%)', tsUtc: Date.UTC(2026, 2, 18, 12, 30, 0), date: '18/03/2026 · 19:30', title: 'US PPI tháng 02/2026', status: 'completed', actionType: 'hike', decision: '3.4% YoY', rangeBefore: 'Trước đó 2.9%', rangeAfter: '3.4% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'PPI tháng 2 tăng lên 3.4% YoY, vượt dự báo 2.9%.', summary: 'Giá sản xuất tháng 2/2026 bắt đầu tăng tốc.', url: 'https://www.bls.gov/ppi/' },
+      { id: 'ppi-2026-02', seriesId: 'US_PPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '2.6% YoY', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+0.3%)', tsUtc: Date.UTC(2026, 1, 27, 13, 30, 0), date: '27/02/2026 · 20:30', title: 'US PPI tháng 01/2026', status: 'completed', actionType: 'hike', decision: '2.9% YoY', rangeBefore: 'Trước đó 3.0%', rangeAfter: '2.9% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'PPI tháng 1 đạt 2.9% YoY, cao hơn dự báo 2.6%.', summary: 'Giá sản xuất tháng 1/2026 cao hơn kỳ vọng.', url: 'https://www.bls.gov/ppi/' },
+      { id: 'ppi-2026-01b', seriesId: 'US_PPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '2.7% YoY', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+0.3%)', tsUtc: Date.UTC(2026, 0, 30, 13, 30, 0), date: '30/01/2026 · 20:30', title: 'US PPI tháng 12/2025', status: 'completed', actionType: 'hike', decision: '3.0% YoY', rangeBefore: 'Trước đó 3.0%', rangeAfter: '3.0% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'PPI tháng 12/2025 giữ 3.0% YoY, vượt dự báo 2.7%.', summary: 'Giá sản xuất cuối năm 2025 cao hơn dự báo.', url: 'https://www.bls.gov/ppi/' },
+      { id: 'ppi-2026-01a', seriesId: 'US_PPI', impact: 'HIGH', category: 'INFLATION', scenarioKey: 'INFLATION', expected: '2.7% YoY', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+0.3%)', tsUtc: Date.UTC(2026, 0, 14, 13, 30, 0), date: '14/01/2026 · 20:30', title: 'US PPI tháng 11/2025', status: 'completed', actionType: 'hike', decision: '3.0% YoY', rangeBefore: 'Trước đó 2.8%', rangeAfter: '3.0% YoY', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'PPI tháng 11/2025 tăng lên 3.0% YoY, cao hơn dự báo 2.7%.', summary: 'Kỳ công bố PPI đầu tiên trong năm 2026.', url: 'https://www.bls.gov/ppi/' },
       // === 2026 YTD US NFP HISTORY (Jan–Nov 2026) ===
       { id: 'nfp-2026-11', seriesId: 'US_NFP', impact: 'HIGH', category: 'JOBS', scenarioKey: 'JOBS', expected: '+65K', surprise: 'higher', surpriseLabel: 'Cao hơn kỳ vọng (+100K)', tsUtc: Date.UTC(2026, 10, 6, 13, 30, 0), date: '06/11/2026 · 20:30', title: 'US NFP (Bảng lương T10/2026)', status: 'completed', actionType: 'hike', decision: '+165K', rangeBefore: 'Trước đó +60K', rangeAfter: '+165K', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'Việc làm tháng 10 tăng vọt +165K vượt xa dự báo +65K.', summary: 'Bảng lương tháng 10/2026 vượt mạnh kỳ vọng.', url: 'https://www.bls.gov/bls/newsrels.htm' },
       { id: 'nfp-2026-10', seriesId: 'US_NFP', impact: 'HIGH', category: 'JOBS', scenarioKey: 'JOBS', expected: '+90K', surprise: 'lower', surpriseLabel: 'Thấp hơn kỳ vọng (-61K)', tsUtc: Date.UTC(2026, 9, 2, 12, 30, 0), date: '02/10/2026 · 19:30', title: 'US NFP (Bảng lương T09/2026)', status: 'completed', actionType: 'hold', decision: '+29K', rangeBefore: 'Trước đó +133K', rangeAfter: '+29K', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'Việc làm tháng 9 chỉ đạt +29K, thấp hơn hẳn dự báo +90K.', summary: 'Bảng lương tháng 9/2026 suy yếu.', url: 'https://www.bls.gov/bls/newsrels.htm' },
@@ -705,6 +739,27 @@
       { id: 'nfp-2026-01', seriesId: 'US_NFP', impact: 'HIGH', category: 'JOBS', scenarioKey: 'JOBS', expected: '+60K', surprise: 'lower', surpriseLabel: 'Thấp hơn kỳ vọng (-10K)', tsUtc: Date.UTC(2026, 0, 9, 13, 30, 0), date: '09/01/2026 · 20:30', title: 'US NFP (Bảng lương T12/2025)', status: 'completed', actionType: 'hold', decision: '+50K', rangeBefore: 'Trước đó +56K', rangeAfter: '+50K', vote: 'BLS Report', sep: 'Tin Mạnh (High)', goldDetail: 'Việc làm mở đầu năm công bố +50K, thấp hơn nhẹ dự báo +60K.', summary: 'Bảng lương đầu năm 2026.', url: 'https://www.bls.gov/bls/newsrels.htm' },
 
       // === UPCOMING DEC 2026 & 2027 ===
+      {
+        id: 'ppi-2026-12',
+        seriesId: 'US_PPI',
+        impact: 'HIGH',
+        category: 'INFLATION',
+        scenarioKey: 'INFLATION',
+        expected: '-0.2% MoM',
+        tsUtc: Date.UTC(2026, 11, 15, 13, 30, 0),
+        date: '15/12/2026 · 20:30',
+        title: 'US PPI tháng 11/2026',
+        status: 'upcoming',
+        actionType: 'pending',
+        decision: 'Chờ tin ra',
+        rangeBefore: 'Trước đó 6.5% YoY',
+        rangeAfter: '—',
+        vote: 'BLS Report',
+        sep: 'Tin Mạnh (High)',
+        goldDetail: 'Công bố lúc 20:30 ngày 15/12/2026 giờ VN. Sau khi ra tin 15 phút, bảng tự động lấy nến M15 từ Binance.',
+        summary: 'Chỉ số giá sản xuất Mỹ tháng 11/2026 — kỳ vọng -0.2% MoM (trước đó +0.3% MoM / 6.5% YoY).',
+        url: 'https://www.bls.gov/ppi/'
+      },
       {
         id: 'retail-2026-12-16',
         impact: 'MEDIUM',
@@ -1055,6 +1110,7 @@
     const SERIES_META = [
       { id: 'FOMC', name: 'FOMC (Quyết định lãi suất Fed)', category: 'FOMC', impact: 'HIGH' },
       { id: 'US_CPI', name: 'US CPI (Chỉ số giá tiêu dùng Mỹ)', category: 'INFLATION', impact: 'HIGH' },
+      { id: 'US_PPI', name: 'US PPI (Chỉ số giá sản xuất Mỹ)', category: 'INFLATION', impact: 'HIGH' },
       { id: 'US_NFP', name: 'US NFP (Bảng lương phi nông nghiệp)', category: 'JOBS', impact: 'HIGH' },
       { id: 'ECB_BOE', name: 'Lãi suất BoE & ECB', category: 'FOMC', impact: 'HIGH' },
       { id: 'ISM_SERVICES', name: 'ISM Services PMI (Dịch vụ Mỹ)', category: 'GROWTH', impact: 'MEDIUM' },
@@ -1068,6 +1124,7 @@
       if (m.seriesId) return m.seriesId;
       if (m.id.startsWith('2026-') || m.id.startsWith('2027-')) return 'FOMC';
       if (m.id.startsWith('cpi-')) return 'US_CPI';
+      if (m.id.startsWith('ppi-')) return 'US_PPI';
       if (m.id.startsWith('nfp-')) return 'US_NFP';
       if (m.id.startsWith('ecb-boe')) return 'ECB_BOE';
       if (m.id.startsWith('ism-svc')) return 'ISM_SERVICES';
