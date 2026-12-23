@@ -1,0 +1,60 @@
+name: GOLDX Auto News & Telegram Report
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: goldx-report-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Capture gold price reaction
+        env:
+          SITE_URL: https://giangcao2020.github.io/GOLDX/
+        run: python scripts/price_reactions.py
+
+      - name: Verify Telegram secrets presence
+        env:
+          HAS_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN != '' }}
+          HAS_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID != '' }}
+        run: |
+          echo "TELEGRAM_BOT_TOKEN set: $HAS_TOKEN"
+          echo "TELEGRAM_CHAT_ID set: $HAS_CHAT_ID"
+
+      - name: Fetch news, update data & send Telegram report
+        env:
+          SITE_URL: https://giangcao2020.github.io/GOLDX/
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MAX_ITEMS: "6"
+        run: python scripts/report.py
+
+      - name: Commit & push updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news_feed.json data/price_reactions.json data/telegram_state.json
+          if git diff --staged --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore: update GOLDX data & telegram state"
+            git pull --rebase --autostash origin ${{ github.ref_name }}
+            git push
+          fi
