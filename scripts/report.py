@@ -1,171 +1,164 @@
 import datetime
+import html
 import json
 import os
-import re
+import urllib.parse
+import urllib.request
 import xml.etree.ElementTree as ET
-from html import unescape
-from urllib.parse import quote_plus
-import requests
 
-DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
-NEWS_JSON_PATH = os.path.join(DATA_DIR, "news_feed.json")
-STATE_JSON_PATH = os.path.join(DATA_DIR, "telegram_state.json")
-REACTION_BLOCK_PATH = os.path.join(DATA_DIR, "reaction_telegram_block.txt")
+SITE_URL = os.getenv("SITE_URL", "https://giangcao2020.github.io/GOLDX/").rstrip("/") + "/"
+BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+MAX_ITEMS = int(os.getenv("MAX_ITEMS", "6"))
+TIMEOUT_SEC = 15
 
-RSS_QUERIES = [
-    "gold price XAU USD Federal Reserve",
-    "CPI PPI PCE inflation gold market",
-    "FOMC interest rate gold forecast",
+RSS_FEEDS = [
+    ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_all.xml"),
+    ("BLS", "https://www.bls.gov/feed/bls_latest.rss"),
 ]
 
 
-def clean_text(raw: str) -> str:
-    txt = re.sub(r"<[^>]+>", " ", raw or "")
-    txt = unescape(txt)
-    return re.sub(r"\s+", " ", txt).strip()
+def utc_now_iso() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
 
-def fetch_rss_news(limit_per_query: int = 4) -> list[dict]:
-    items = []
-    seen = set()
-    headers = {"User-Agent": "Mozilla/5.0 (GOLDX-Bot/1.0)"}
-
-    for q in RSS_QUERIES:
-        url = f"https://news.google.com/rss/search?q={quote_plus(q)}&hl=en-US&gl=US&ceid=US:en"
-        try:
-            resp = requests.get(url, headers=headers, timeout=15)
-            resp.raise_for_status()
-            root = ET.fromstring(resp.text)
-            count = 0
-            for item in root.findall(".//item"):
-                title = clean_text(item.findtext("title", ""))
-                link = clean_text(item.findtext("link", ""))
-                pub_date = clean_text(item.findtext("pubDate", ""))
-                source = clean_text(item.findtext("source", ""))
-                key = (title.lower(), link)
-                if not title or key in seen:
-                    continue
-                seen.add(key)
-
-                category = "Macro"
-                t_low = title.lower()
-                if any(k in t_low for k in ("cpi", "ppi", "pce", "inflation")):
-                    category = "Inflation"
-                elif any(k in t_low for k in ("fed", "fomc", "powell", "rate")):
-                    category = "Fed / Rates"
-                elif any(k in t_low for k in ("nfp", "payroll", "jobs", "unemployment")):
-                    category = "Jobs"
-
-                items.append({
-                    "title": title,
-                    "link": link,
-                    "pubDate": pub_date,
-                    "source": source,
-                    "category": category,
-                })
-                count += 1
-                if count >= limit_per_query:
-                    break
-        except Exception as exc:
-            print(f"[WARN] RSS query failed ({q}): {exc}")
-
-    return items[:10]
-
-
-def load_json(path: str, default):
+def load_json(path: str, default: dict) -> dict:
     if not os.path.exists(path):
         return default
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, dict) else default
+    except Exception:
+        return default
 
 
-def save_json(path: str, payload) -> None:
+def save_json(path: str, payload: dict) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
 
-def build_report_text(news_items: list[dict], upcoming: list[dict], site_url: str) -> str:
-    tz_ict = datetime.timezone(datetime.timedelta(hours=7))
-    now_str = datetime.datetime.now(tz_ict).strftime("%d/%m/%Y %H:%M ICT")
-
-    lines = [
-        "<b>GOLDX — Báo cáo tin tức & lịch dữ liệu tự động</b>",
-        f"Thời gian: <code>{now_str}</code>",
-        f"Dashboard: <a href='{site_url}'>GOLDX Pages</a>",
-        "",
-        "<b>Lịch sự kiện sắp tới (mẫu — tự chỉnh theo lịch thực tế):</b>",
-    ]
-    for ev in upcoming:
-        lines.append(f"• {ev['date']} — <b>{ev['event']}</b> ({ev['impact']})")
-
-    lines.append("")
-    lines.append("<b>Tin tức nổi bật mới nhất:</b>")
-    if not news_items:
-        lines.append("• Chưa lấy được tin mới ở lần chạy này.")
-    else:
-        for n in news_items[:6]:
-            src = f" [{n['source']}]" if n.get("source") else ""
-            lines.append(f"• [{n['category']}] <a href='{n['link']}'>{n['title']}</a>{src}")
-
-    return "\n".join(lines)
+def classify_category(title: str) -> str:
+    t = title.lower()
+    if any(k in t for k in ("fomc", "rate", "fed", "powell", "interest")):
+        return "Fed / Rates"
+    if any(k in t for k in ("cpi", "ppi", "inflation", "pce")):
+        return "Inflation"
+    if any(k in t for k in ("payroll", "jobs", "unemployment", "nfp")):
+        return "Labor"
+    return "Macro"
 
 
-def send_telegram(token: str, chat_id: str, text: str) -> None:
-    url = f"https://api.telegram.org/bot{token}/sendMessage"
+def fetch_rss_items() -> list[dict]:
+    items: list[dict] = []
+    for source, url in RSS_FEEDS:
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={"User-Agent": "GOLDX-Monitor/1.0 (+https://github.com/giangcao2020/GOLDX)"},
+            )
+            with urllib.request.urlopen(req, timeout=TIMEOUT_SEC) as resp:
+                xml_bytes = resp.read()
+            root = ET.fromstring(xml_bytes)
+            for elem in root.findall(".//item")[:5]:
+                title = (elem.findtext("title") or "").strip()
+                link = (elem.findtext("link") or "").strip()
+                pub_date = (elem.findtext("pubDate") or "").strip()
+                if title:
+                    items.append(
+                        {
+                            "title": title,
+                            "link": link or SITE_URL,
+                            "pubDate": pub_date or utc_now_iso(),
+                            "source": source,
+                            "category": classify_category(title),
+                        }
+                    )
+        except Exception as exc:
+            print(f"[WARN] RSS fetch failed for {source}: {exc}")
+    return items[:MAX_ITEMS]
+
+
+def send_telegram(text: str) -> tuple[bool, str]:
+    if not BOT_TOKEN or not CHAT_ID:
+        return False, "Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID"
+
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     payload = {
-        "chat_id": chat_id,
+        "chat_id": CHAT_ID,
         "text": text,
         "parse_mode": "HTML",
-        "disable_web_page_preview": True,
+        "disable_web_page_preview": "true",
     }
-    resp = requests.post(url, json=payload, timeout=20)
-    resp.raise_for_status()
-    data = resp.json()
-    if not data.get("ok"):
-        raise RuntimeError(f"Telegram API error: {data}")
+    encoded = urllib.parse.urlencode(payload).encode("utf-8")
+    req = urllib.request.Request(url, data=encoded, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT_SEC) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+            parsed = json.loads(body)
+            if parsed.get("ok"):
+                return True, "OK"
+            return False, f"Telegram ok=false: {body}"
+    except Exception as exc:
+        return False, f"Telegram request error: {exc}"
+
+
+def build_message(news_data: dict, price_data: dict) -> str:
+    spot = price_data.get("latest_spot_xau_usd")
+    spot_str = f"{spot:.2f}" if isinstance(spot, (int, float)) else "N/A"
+    lines = [
+        "<b>GOLDX SMC &amp; Macro Gold Monitor</b>",
+        f"Spot XAU/USD: <b>{html.escape(spot_str)}</b>",
+        f"Dashboard: {html.escape(SITE_URL)}",
+        "",
+        "<b>Tin cập nhật:</b>",
+    ]
+    items = news_data.get("items") or []
+    if not items:
+        lines.append("• Chưa có tin RSS mới.")
+    else:
+        for it in items[:4]:
+            title = html.escape(str(it.get("title", "")))
+            cat = html.escape(str(it.get("category", "Macro")))
+            lines.append(f"• [{cat}] {title}")
+    return "
+".join(lines)
 
 
 def main() -> None:
-    site_url = os.environ.get("GOLDX_SITE_URL", "https://giangcao2020.github.io/GOLDX/")
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    now_iso = utc_now_iso()
+    old_news = load_json("data/news_feed.json", {"upcoming": [], "items": []})
+    price_data = load_json("data/price_reactions.json", {"latest_spot_xau_usd": None, "recent_events": []})
+    tg_state = load_json("data/telegram_state.json", {"last_sent_at": None, "last_count": 0})
 
-    existing_feed = load_json(NEWS_JSON_PATH, {"updated_at": "", "upcoming": [], "items": []})
-    upcoming = existing_feed.get("upcoming") or [
-        {"date": "14/01/2027", "event": "US PPI (YoY/MoM)", "impact": "High"},
-        {"date": "FOMC Next", "event": "Fed Interest Rate Decision", "impact": "High"},
-    ]
+    fetched = fetch_rss_items()
+    news_items = fetched if fetched else (old_news.get("items") or [])
 
-    news_items = fetch_rss_news(limit_per_query=4)
-    tz_ict = datetime.timezone(datetime.timedelta(hours=7))
-    updated_at = datetime.datetime.now(tz_ict).isoformat()
-
-    feed_payload = {
-        "updated_at": updated_at,
-        "site_url": site_url,
-        "upcoming": upcoming,
-        "items": news_items,
+    news_payload = {
+        "updated_at": now_iso,
+        "site_url": SITE_URL,
+        "upcoming": old_news.get("upcoming") or [
+            {"date": "14/01/2027", "event": "US PPI (YoY/MoM)", "impact": "High"},
+            {"date": "15/01/2027", "event": "US CPI (YoY/MoM)", "impact": "High"},
+            {"date": "27/01/2027", "event": "FOMC Interest Rate Decision", "impact": "High"},
+        ],
+        "items": news_items[:MAX_ITEMS],
     }
-    save_json(NEWS_JSON_PATH, feed_payload)
+    save_json("data/news_feed.json", news_payload)
 
-    report_text = build_report_text(news_items, upcoming, site_url)
-    if os.path.exists(REACTION_BLOCK_PATH):
-        with open(REACTION_BLOCK_PATH, "r", encoding="utf-8") as f:
-            reaction_block = f.read().strip()
-        if reaction_block:
-            report_text = report_text + "\n\n" + reaction_block
-
-    state = load_json(STATE_JSON_PATH, {"last_sent_at": "", "last_count": 0})
-
-    if token and chat_id:
-        send_telegram(token, chat_id, report_text)
-        state["last_sent_at"] = updated_at
-        state["last_count"] = len(news_items)
-        save_json(STATE_JSON_PATH, state)
+    message = build_message(news_payload, price_data)
+    ok, detail = send_telegram(message)
+    if ok:
         print("[OK] Sent report to Telegram.")
+        tg_state["last_sent_at"] = now_iso
+        tg_state["last_count"] = len(news_payload["items"])
+        tg_state["last_status"] = "OK"
     else:
-        print("[SKIP] Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID; saved data/*.json only.")
+        print(f"[SKIP/ERR] {detail}")
+        tg_state["last_status"] = detail
+
+    save_json("data/telegram_state.json", tg_state)
 
 
 if __name__ == "__main__":
